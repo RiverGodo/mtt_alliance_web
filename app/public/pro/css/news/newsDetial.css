@@ -1,0 +1,110 @@
+.active_detial {
+  width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 30px;
+}
+.active_detial .top_href {
+  font-size: 14px;
+  color: #506273;
+  letter-spacing: 0;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.active_detial .active_detial_main {
+  width: 800px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  margin-bottom: 72px;
+  padding-bottom: 50px;
+}
+.active_detial .active_detial_main .active_detial_main_top {
+  border-bottom: 1px solid #E5EBF0;
+  margin-bottom: 40px;
+}
+.active_detial .active_detial_main .news_title {
+  text-align: center;
+  font-size: 32px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: left;
+  line-height: 42px;
+  padding-top: 20px;
+  margin-bottom: 30px;
+}
+.active_detial .active_detial_main .news_desc {
+  font-size: 14px;
+  color: #6F859C;
+  letter-spacing: 0;
+  text-align: left;
+  margin-bottom: 50px;
+}
+.active_detial .active_detial_main .news_desc span {
+  color: #D0D8E2;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+.active_detial .active_detial_main .desc_block {
+  width: 880px;
+  height: 142px;
+  background: #FFFFFF;
+  border: 1px solid #D0D8E2;
+  border-left: 3px solid #2761CE;
+  margin: 0 auto;
+  margin-bottom: 50px;
+}
+.active_detial .active_detial_main .desc_block p {
+  font-size: 16px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: justify;
+  line-height: 34px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  margin-left: 30px;
+  margin-right: 30px;
+}
+.active_detial .active_detial_main .news_main {
+  width: 880px;
+  margin: 0 auto;
+}
+.active_detial .active_detial_main .news_main p {
+  font-size: 16px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: justify;
+  line-height: 34px;
+  margin-bottom: 20px;
+  text-indent: 35px;
+}
+.active_detial .active_detial_main .news_main img {
+  width: 880px;
+  margin-bottom: 20px;
+}
+.main_tab {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  z-index: 9;
+}
+.news_css video {
+  width: 800px;
+  display: block;
+  margin: 0 auto;
+}
+.news_css p {
+  font-size: 16px;
+  color: #01070d;
+  line-height: 32px;
+  text-indent: 33px;
+}
+.news_css img {
+  width: 800px;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}

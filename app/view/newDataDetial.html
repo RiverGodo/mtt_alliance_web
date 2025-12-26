@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>文件详情</title>
+    <link rel="stylesheet" href="/css/newDataDetial.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="active_detial">
+            <p class="top_href"><span onclick="handleMain()">首页 </span> / <span onclick="jumpMyHref('/dataCenter')"> 新冠肺炎专题</span> / 
+                <% if(type == 1){ %> 
+                    <span onclick="jumpMyHref('/dataCenter?type=1')"> 文本资料 </span>
+                    <% for (let i = 0; i < DCTypeList.length; i++) { %>
+                        <% if(leftype == DCTypeList[i].id){ %> 
+                            /  
+                            <span onclick="jumpMyHref('/dataCenter?type=1&id=<%= DCTypeList[i].id %>')" id="topname"><%= DCTypeList[i].name %> </span>
+                        <% } %> 
+                    <% } %>
+                <% }else if(type == 2){ %> 
+                    <span onclick="jumpMyHref('/dataCenter?type=2')"> 演示文稿 </span>
+                    <% for (let i = 0; i < DCTypeList.length; i++) { %>
+                        <% if(leftype == DCTypeList[i].id){ %> 
+                            /  
+                            <span onclick="jumpMyHref('/dataCenter?type=2&id=<%= DCTypeList[i].id %>')" id="topname"><%= DCTypeList[i].name %> </span>
+                        <% } %> 
+                    <% } %>
+                <% }else{ %> 
+                    <span onclick="jumpMyHref('/dataCenter?type=3')"> 视频文件 </span>
+                    <% for (let i = 0; i < DCTypeList.length; i++) { %>
+                        <% if(leftype == DCTypeList[i].id){ %> 
+                            /  
+                            <span onclick="jumpMyHref('/dataCenter?type=3&id=<%= DCTypeList[i].id %>')" id="topname"><%= DCTypeList[i].name %> </span>
+                        <% } %> 
+                    <% } %>
+                <% } %> 
+                / <span id="bluename" style="color:#2761C1"> 资料详情</span></p>
+            <% if(type == 1){ %> 
+                <div id="datatype1" class="active_detials">
+                    <div class="active_top">
+                        <p class="title"><%= wordDetail.title %></p>
+                        <p class="desc"><span><%= helper.relativeTime(wordDetail.create_time,'YYYY年MM月DD日') %></span><span>资料来源：<%= wordDetail.origin %></span></p>
+                    </div>
+                    <% for (let i = 0; i < wordDetail.file_list.length; i++) { %>
+                        <div class="text_desc">
+                            <img src="/img/newDataCenter/pdf.png" alt="">
+                            <a target="_blank" href="<%= wordDetail.file_list[i].file_url %>"><%= wordDetail.file_list[i].file_name %></a>
+                        </div>
+                    <% } %>
+                </div>
+            <% }else if(type == 2){ %> 
+                <div id="datatype2" class="active_detials">
+                    <div class="active_top">
+                        <p class="title"><%= pptDetail.title %></p>
+                        <p class="desc"><span><%= helper.relativeTime(pptDetail.create_time,'YYYY年MM月DD日') %></span><span>资料来源：<%= pptDetail.origin %></span></p>
+                    </div>
+                    <div class="text_desc">
+                        <img src="/img/newDataCenter/ppt.png" alt="">
+                        <a target="_blank" href="<%= pptDetail.file_url %>"><%= pptDetail.file_name %></a>
+                    </div>
+                </div>
+            <% }else{ %> 
+                <div id="datatype3" class="active_detials">
+                    <div class="active_top">
+                        <p class="title"><%= videoDetail.title %></p>
+                        <p class="desc"><span><%= helper.relativeTime(videoDetail.create_time,'YYYY年MM月DD日') %></span><span>资料来源：<%= videoDetail.origin %></span></p>
+                    </div>
+                    <% if(videoDetail.video_type == 1){ %>
+                        <div class="video_bottom">
+                            <video controls src="<%= videoDetail.url %>"></video>
+                        </div>
+                    <% }else{ %>
+                        <div class="video_bottom">
+                            <img onclick="jumpHref('<%= videoDetail.href %>')" src="<%= videoDetail.img_url %>" alt="">
+                        </div>
+                    <% } %>
+                </div>
+            <% } %> 
+        </div>
+        
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function handleHome() {
+        window.location.href = "/home"
+    }
+</script>
+
+</html>

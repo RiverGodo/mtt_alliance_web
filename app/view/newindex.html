@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>医学人才培养联盟</title>
+    <link rel="stylesheet" href="/css/newindex.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/swiper.min.css">
+    <script src="/static/js/swipermain.js"></script>
+</head>
+
+<body>
+    <div style="min-width:1200px">
+        <% include ./component/header.html %>
+        <div class="back_img" style="background: url(/img/index/backimg.png) no-repeat; background-size: auto 100%;background-position: center;"></div>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="center">
+           <div class="hotspot">
+                <!-- <p class="hotspot_title"><span class="icon_left"></span>热点专题<span class="icon_right"></span></p> -->
+                <div class="hotspot_float flex_center">
+                    <div class="hotspot_float_single">
+                        <div class="imgblocks">
+                            <img class="float_img" src="/img/newindex/hotspot1.png" alt="">
+                        </div>
+                        <p class="title">提高全民健康水平，建设健康中国</p>
+                        <div class="hotspot_btn flex_center">
+                            <p>国民营养计划</p>
+                            <img src="/img/newindex/rightarrow2.png" alt="">
+                        </div>
+                    </div>
+                    <div class="hotspot_float_single">
+                        <div class="imgblocks">
+                            <img class="float_img" src="/img/newindex/hotspot2.png" alt="">
+                        </div>
+                        <p class="title">冠状病毒(COVID-19)疫情防控</p>
+                        <div onclick="jumpUrl('https://covid19.21wecan.com/covid19en/index.shtml')" class="hotspot_btn flex_center">
+                            <p>中国经验知识库</p>
+                            <img src="/img/newindex/rightarrow2.png" alt="">
+                        </div>
+                    </div>
+                    <div class="hotspot_float_single">
+                        <div class="imgblocks">
+                            <img class="float_img" src="/img/newindex/hotspot3.png" alt="">
+                        </div>
+                        <p class="title">免费在线咨询医生</p>
+                        <div onclick="jumpUrl('https://covid19consulting.alliancebrh.com')" class="hotspot_btn flex_center">
+                            <p>海外华人咨询</p>
+                            <img src="/img/newindex/rightarrow2.png" alt="">
+                        </div>
+                    </div>
+                </div>
+           </div>    
+           <!-- <img style="width: 1200px;margin: 0 auto;display: block;margin-top: 265px;cursor: pointer;margin-bottom: 80px;" src="/img/newindex/2.png" alt=""> -->
+           <div class="notice">
+               <div class="notice_top">
+                    <div class="notice_top_left">
+                        <img class="iclude" src="/img/newindex/notice.png" alt="">
+                        <p class="iclude_title">通知公告</p>
+                    </div>
+                    <div onclick="handleAllActive()" class="notice_top_right flex_center">
+                        <p>更多</p>
+                        <img src="/img/newindex/in.png" alt="">
+                    </div>
+               </div>
+                <div class="notice_right">
+                    <% for (let i = 0; i < activeList.length; i++) { %> 
+                        <% if (activeList[i]) { %>
+                        <div onclick="handleActiveDetial(<%= activeList[i].id %>)" class="notice_right_single">
+                            <p class="title"><span class="block"></span><%= activeList[i].title %> </p>
+                            <% if(i == 0) { %>
+                                <img src="/img/newindex/newimg.png" alt="">
+                            <% } %> 
+                        </div>
+                        <% } %>
+                    <% } %> 
+                    <!-- <div onclick="handleAllActive()" class="notice_top_right flex_center">
+                        <p>更多</p>
+                        <img src="/img/newindex/in.png" alt="">
+                    </div> -->
+                    <!-- <div onclick="handleActiveDetial()" class="notice_right_single">
+                        <div class="cycle"></div>
+                        <p>4月23日(今晚19:30)直播会议 | 战胜疫情 人才为本 —— 同济医院重点临床专科抗疫经验交流会</p>
+                    </div>
+                    <div onclick="handleActiveDetial()" class="notice_right_single">
+                        <div class="cycle"></div>
+                        <p>4月18日（今晚20:00) 直播会议 | 战胜疫情人才为本—— 呼吸与危重症人才培养经验交流会</p>
+                    </div>
+                    <div onclick="handleActiveDetial()" class="notice_right_single">
+                        <div class="cycle"></div>
+                        <p>4月11日直播会议丨命运与共 全球战“疫” 海外华人华侨视频连线专题交流会</p>
+                    </div> -->
+                </div>
+           </div>
+            <div class="news">
+                <div class="news_top">
+                    <p class="news_top_title"><span class="icon_left"></span><%= __('News Information') %><span class="icon_right"></span></p>
+                </div>
+                <div class="news_end flex_center">
+                    <div class="news_swiper">
+                        <div style="width: 590px;overflow: hidden;height: 400px;position: relative;" class="swiper3">
+                            <div class="swiper-wrapper">
+                                <% for (let i = 0; i < Math.min(5, hotnewsList.length); i++) { %> 
+                                    <% if (hotnewsList[i]) { %>
+                                    <div onclick="handleNewsDetial(<%= hotnewsList[i].id %>)" style="cursor: pointer;" class="swiper-slide">
+                                        <img class="firstswip" src="<%= hotnewsList[i].cover_img %>" alt="">
+                                        <div class="swiper_title">
+                                            <div class="type">
+                                                <% if(hotnewsList[i].type == 1){ %> 
+                                                    <span>媒体</span>
+                                                <% }else{ %> 
+                                                    <span style="color: #e02020;">联盟</span>
+                                                <% } %> 
+                                            </div>
+                                            <p><%= hotnewsList[i].title %></p>
+                                        </div>
+                                    </div>
+                                    <% } %>
+                                <% } %>
+                                <!-- <div onclick="handleNewsDetial()" style="cursor: pointer;" class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video2.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                                <div onclick="handleNewsDetial()" style="cursor: pointer;" class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video3.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                                <div onclick="handleNewsDetial()" style="cursor: pointer;" class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video4.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                                <div onclick="handleNewsDetial()" style="cursor: pointer;" class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video5.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div> -->
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                    <div class="news_end_right">
+                        <div style="margin-bottom: 30px;" class="news_end_right_single">
+                            <div class="news_end_right_single_top">
+                                <div class="block"></div>
+                                <p class="newtypetitle">联盟新闻</p>
+                                <div onclick="handleNewsList(2)" class="end_right">
+                                    <p>更多</p>
+                                    <img src="/img/newindex/rightarrow.png" alt="">
+                                </div>
+                            </div>
+                            <% for (let i = 0; i < Math.min(4, newsListtype1.length); i++) { %> 
+                                <% if (newsListtype1[i]) { %>
+                                <div class="news_end_right_single_end">
+                                    <p onclick="handleNewsDetial(<%= newsListtype1[i].id %>)" class="title"><%= newsListtype1[i].title %></p>
+                                    <p class="time"><%= helper.relativeTime(newsListtype1[i].create_time,'MM·DD') %></p>
+                                </div>
+                                <% } %>
+                            <% } %>
+                        </div>
+                        <div class="news_end_right_single">
+                            <div class="news_end_right_single_top">
+                                <div class="block"></div>
+                                <p class="newtypetitle">媒体报道</p>
+                                <div onclick="handleNewsList(1)" class="end_right">
+                                    <p>更多</p>
+                                    <img src="/img/newindex/rightarrow.png" alt="">
+                                </div>
+                            </div>
+                            <% for (let i = 0; i < Math.min(3, newsListtype2.length); i++) { %> 
+                                <% if (newsListtype2[i]) { %>
+                                <div class="news_end_right_single_end">
+                                    <p onclick="handleNewsDetial(<%= newsListtype2[i].id %>)" class="title"><%= newsListtype2[i].title %></p>
+                                    <p class="time"><%= helper.relativeTime(newsListtype2[i].create_time,'MM·DD') %></p>
+                                </div>
+                                <% } %>
+                            <% } %>
+                        </div>
+                        <!-- <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">全球超200家机构加入“一带一路”医学人才培养联盟</p>
+                            <p class="time">3小时前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">第四期-中国新冠肺炎疫情防控经验国际分享交流会人民网报道</p>
+                            <p class="time">1天前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">习近平在二十国集团领导人应对新冠肺炎特别峰会上发表重要讲话</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">第五期-命运与共 全球战“疫”海外学子视频连线抗疫专题交流会…</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">第六期 -命运与共 全球战“疫” 海外华人华侨视频连线抗疫专题…</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">新冠肺炎疫情防控海外华人华侨互联网资讯平台启动  规划发展与…</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">“一带一路”医学人才培养联盟在江西九江成立</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">中国与新加坡就开展防疫合作及确保供应链畅通达成共识</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p onclick="handleNewsDetial()" class="title">中央指导组：坚持防放并举　加强常态化精准化</p>
+                            <p class="time">04-08</p>
+                        </div> -->
+                    </div>
+                </div>
+                <!-- <div onclick="handleNewsList()" class="news_btn">
+                    <p>查看更多</p>
+                    <img src="/img/newindex/rightarrow.png" alt="">
+                </div> -->
+            </div>
+           <div class="alliance">
+                <p class="alliance_title"><span class="icon_left"></span>联盟年会<span class="icon_right"></span></p>
+                <div id="certify" class="alliance_swiper">
+                    <div style="width: 1200px;position: relative;margin: 0 auto;overflow: hidden;height: 500px;" class="swiper4">
+                        <div class="swiper-wrapper">
+                            <div style="width: 700px;" class="swiper-slide">
+                                <div onclick="handleMeetingDetial()" class="alliance_block">
+                                    <img src="/img/index/indextab2.png" alt="">
+                                    <div class="alliance_block_hover"></div>
+                                    <div class="alliance_block_title flex_center">
+                                        <div class="alliance_block_title_type">
+                                            <p>2019</p>
+                                        </div>
+                                        <p class="title">2019年会顺利召开——联盟成立大会&人文交流国际研讨会</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="width: 700px;" class="swiper-slide">
+                                <div onclick="handleMeetingDetial()" class="alliance_block">
+                                    <img src="/img/index/indextab3.png" alt="">
+                                    <div class="alliance_block_hover"></div>
+                                    <div class="alliance_block_title flex_center">
+                                        <div class="alliance_block_title_type">
+                                            <p>2019</p>
+                                        </div>
+                                        <p class="title">2019年会顺利召开——联盟成立大会&人文交流国际研讨会</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="width: 700px;" class="swiper-slide">
+                                <div onclick="handleMeetingDetial()" class="alliance_block">
+                                    <img src="/img/index/indextab1.png" alt="">
+                                    <div class="alliance_block_hover"></div>
+                                    <div class="alliance_block_title flex_center">
+                                        <div class="alliance_block_title_type">
+                                            <p>2019</p>
+                                        </div>
+                                        <p class="title">2019年会顺利召开——联盟成立大会&人文交流国际研讨会</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+           </div>
+            <div class="videos">
+                <div class="news_top">                  
+                    <p class="news_top_title"><span class="icon_left"></span><%= __('Featured Videos') %><span class="icon_right"></span></p>
+                </div>
+                <div class="videos_main">
+                 <% for (let i = 0; i < videoList.length; i++) { %> 
+                    <% if (videoList[i]) { %>
+                    <div onclick="handleVideoDetial(<%= videoList[i].id %>)" class="videos_main_single">
+                        <div class="videos_main_single_top">
+                            <img class="backimg" src="<%= videoList[i].cover_img %>" alt="">
+                            <img class="play" src="/img/index/play.png" alt="">
+                            <div class="hide_blocks"></div>
+                        </div>
+                        <div class="videos_main_single_end">
+                            <% if(videoList[i].language_id == 1){ %>
+                                <div class="country_block">
+                                    <p>中文</p>
+                                </div>
+                            <% }else{ %>
+                                <div class="country_block">
+                                    <p>英文</p>
+                                </div>
+                            <% } %>
+                            <p><%= videoList[i].title %></p>
+                        </div>
+                    </div>
+                    <% } %>
+                <% } %> 
+                </div>
+                <div style="margin: 0 auto;" onclick="handleVideoList()" class="news_btn">
+                    <p>查看更多</p>
+                    <img src="/img/newindex/rightarrow.png" alt="">
+                </div>
+            </div>
+        </div>
+        <!-- <div style="height: 502px;background: #2761CE;margin-top: 100px;">
+            <div class="back_img"  style="background: url(/img/newindex/4.png) no-repeat; background-size: auto 100%;background-position: center;width: 100%;height: 502px;cursor: pointer;"></div>
+       </div> -->
+    </div>
+    <% include ./component/footer.html %>
+    <% include ./component/footer_copyright.html %>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    var mySwiper = new Swiper('.swiper2', {
+        autoplay: true,
+        loop: true,
+        direction : 'vertical',
+        pagination: {
+            el: '.swiper-pagination',
+            type: 'bullets',
+            clickable: true
+        },
+    });
+
+    var mySwiper = new Swiper('.swiper3', {
+        autoplay: true,
+        loop: true,
+        pagination: {
+            el: '.swiper-pagination',
+            type: 'bullets',
+            clickable: true
+        },
+    });
+
+    var mySwipers = new Swiper('.swiper4', {
+        slidesPerView: 'auto',
+        // spaceBetween: 200,
+        centeredSlides: true,
+        loop: true,
+        autoplay: true,
+        observer:true,
+        observeParents:true,
+        pagination: {
+            el: '.swiper-pagination',
+            type: 'bullets',
+            clickable: true
+        },
+    });
+    
+
+    var swiperIndex = 0
+    var swiperCount = 5    
+    function nextSwiper() {
+        if (swiperIndex < swiperCount - 3) {
+            swiperIndex = swiperIndex + 1
+            document.getElementById('swiperCenter').style.transform = "translate3d(-" + swiperIndex * 408 +
+                "px, 0px, 0px)"
+        }
+        if (swiperIndex == swiperCount - 3) {
+            document.getElementById('rightarrow').style.display = "none"
+        }
+        document.getElementById('leftarrow').style.display = "block"
+    }
+
+    function lastSwiper() {
+        if (swiperIndex > 0) {
+            swiperIndex = swiperIndex - 1
+            document.getElementById('swiperCenter').style.transform = "translate3d(-" + swiperIndex * 408 +
+                "px, 0px, 0px)"
+        }
+        if (swiperIndex == 0) {
+            document.getElementById('leftarrow').style.display = "none"
+        }
+        document.getElementById('rightarrow').style.display = "block"
+    }
+
+    function jumpUrl(url) {
+        window.open(url)
+    }
+
+    function handleActive() {
+        window.location.href = "/meetingDetial"
+    }
+
+    function handleAllActive() {
+        window.location.href = "/allActive"
+    }
+
+    function handleVideoList() {
+        window.location.href = "/videoList"
+    }
+
+    function handleNewsList(type) {
+        window.location.href = "/newsList?type=" + type
+    }
+
+    function handleNewsDetial(id) {
+        window.location.href = "/newsDetial?id="+id
+    }
+
+    function handleVideoDetial(id) {
+        // window.location.href = href
+        window.location.href = "/videoDetial?id=" + id
+    }
+
+    function handleActiveDetial(id) {
+        window.location.href = "/activeDetial?id=" + id
+    }
+
+    function handleMeetingDetial() {
+        window.location.href = "/meetingDetial/2019"
+    }
+
+
+    window.onload = function () {
+        var nav = document.getElementById('nav');
+        var tabblog = nav.offsetTop - 70
+        var center = document.querySelector(".center");
+        document.onscroll = function () {
+            var distance = document.body.scrollTop || document.documentElement.scrollTop;
+            if (distance > tabblog) {
+                nav.className = "main_tab tabfixed";
+                //nav置顶后 需将center向下移nav的宽度，否则影响样式
+                center.style.marginTop = "50px";
+            } else {
+                center.style.marginTop = "0px";
+                nav.className = "main_tab";
+            }
+        };
+    }
+
+    document.getElementById('soltop').style.display = "none" 
+</script>
+
+</html>

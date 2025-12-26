@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>国际培训</title>
+    <link rel="stylesheet" href="/css/newtalent.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="talents">
+            <div class="talents_top flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <p class="select">国际培训</p>
+            </div>
+            <div class="talents_main">
+                <p class="talents_main_title">国际培训</p>
+                <div class="talents_main_block">
+                    <div onclick="handleTalentDetailSimple()" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/01.png" alt="">
+                        </div>
+                        <p class="title">“一带一路”医学人才培养联盟三年规划(2020-2022)</p>
+                        <p class="desc">依托国内外丰富的教育资源，联盟将致力于培养具有国际视野，富有创新精神的卫生管理、医院管理、临床医学教育、研究与医疗服务、护理管理与服务、…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('Japan')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/02.png" alt="">
+                        </div>
+                        <p class="title">日本医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">世界卫生组织（WHO）在2016 年的《World Health Report》中，在“医疗水平”、“接受医疗服务的难度”和“医药费负担公平性”等方面，对世界各国的医…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('France')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/03.png" alt="">
+                        </div>
+                        <p class="title">法国医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">2000年世界卫生组织（WHO）发布的《世界卫生报告》，也是唯一的一次国家间医疗卫生体系的排名研究，法国排在第1位，中国则排在第144位。法国是…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('UK')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/04.png" alt="">
+                        </div>
+                        <p class="title">英国医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">英国国家健康体系又称英国国民医疗服务体系NHS，该系统主要由一般税收而不是保险支付。他们提供了全面的医疗服务，其中绝大多数是英国居民免费使…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('Italy')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/05.png" alt="">
+                        </div>
+                        <p class="title">意大利医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">意大利是英国之后第一个在医疗服务系统中实行统一原则的欧洲国家，在全国范围内实行统一的卫生资源分配以及全面的医疗卫生服务。其医疗服务体系的…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('Sweden')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/06.png" alt="">
+                        </div>
+                        <p class="title">瑞典医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">瑞典建立了一个分散式的、靠纳税人缴纳的税款支持的医疗卫生体系，在这样的体系下，每个人都能平等地享受医疗服务。在瑞典，中央政府、省议会和自…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('Austria')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/07.png" alt="">
+                        </div>
+                        <p class="title">奥地利医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">在世卫组织2000年发布的医疗体系评估报告中，奥地利获得全球第九，远超德国、英国、美国、加拿大等国；这得益于其优质公平的医疗资源、健全完善的…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('CHTaiwan')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/08.png" alt="">
+                        </div>
+                        <p class="title">中国台湾医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">中国台湾，只有3.6万平方公里的小岛，却是享誉世界的医疗中心，仅次于美国和德国，吸引了大量国际病患前往救治，实施全民健保十几年，使得原本仅覆…</p>
+                    </div>
+                    <div onclick="handleTalentDetial('Singapore')" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/trainingDetail/09.png" alt="">
+                        </div>
+                        <p class="title">新加坡医院管理及临床专业类短期交流项目招生计划</p>
+                        <p class="desc">新加坡医疗卫生体系以其高质量（医疗技术和医疗服务质量）和低成本（医疗总支出仅占GDP的4%）的特点著称，处于世界前列，在世界卫生组织2000年发…</p>
+                    </div>
+                    <div class="talents_main_block_single">
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer.html %>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function handleTalentDetial(country) {
+        window.location.href = "/talentDevDetial/"+country
+    }
+    function handleTalentDetailSimple() {
+        window.location.href = "/talentDevDetailSimple"
+    }
+</script>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>相关政策</title>
+    <link rel="stylesheet" href="/css/relevantPolicy.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+<body>
+    <div style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="policy">
+            <img class="policy_img" src="/img/policy/policy.png" alt="">
+            <div class="policy_main">
+                <div class="policy_top">
+                    <p>全部文件</p>
+                </div>
+                <div class="policy_end"> 
+                    <% for (let i = 0; i < policyList.length; i++) { %> 
+                        <div onclick="handlePolicDetial('<%= policyList[i].id %>')" class="policy_single">
+                            <div class="cycle"></div>
+                            <p class="title"><%= policyList[i].title %></p>
+                            <p class="time"><%= helper.relativeTime(policyList[i].create_time,'YYYY·MM·DD') %></p>
+                        </div>
+                    <% } %> 
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+   function handlePolicDetial(id) {
+       window.location.href = "/policyDetial?id=" + id
+   }
+</script>
+</html>

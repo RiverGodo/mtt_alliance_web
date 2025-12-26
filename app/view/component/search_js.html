@@ -1,0 +1,50 @@
+<script>
+    function handleSearch() {
+        if (document.getElementById('searching').style.display == "block") {
+            document.getElementById('searching').style.display = "none"
+            move()
+        } else {
+            if (window.location.href.split("?")[0].split("/")[3]) {
+                if (window.location.href.split("?")[0].split("/")[3] != 'home') {
+                    document.documentElement.scrollTop = 70
+                    document.body.scrollTop = 70
+                    document.getElementById('searching').style.display = "block"
+                    stop()
+                }else{
+                    document.documentElement.scrollTop = 401
+                    document.body.scrollTop = 401
+                    document.getElementById('searching').style.display = "block"
+                    stop()
+                }
+            }else{
+                document.documentElement.scrollTop = 401
+                document.body.scrollTop = 401
+                document.getElementById('searching').style.display = "block"
+                stop()
+            }
+        }
+    }
+    function goSearching() {
+        if (document.getElementById('searchinput').value) {
+            window.location.href = "/search?text="+document.getElementById('searchinput').value
+        }else{
+            alert('请输入搜索内容！')
+        }
+    }
+    function handlePrivacy(id) {
+        window.location.href = "/privacy"
+    }
+
+    //禁止页面滑动
+    function stop(){
+        var mo=function(e){passive: false ;};
+        document.body.style.overflow='hidden';
+        document.addEventListener("touchmove",mo,false);//禁止页面滑动
+    }
+    //取消滚动限制
+    function move(){
+        var mo=function(e){passive: false };
+        document.body.style.overflow='';//出现滚动条
+        document.removeEventListener("touchmove",mo,false);
+    }
+</script>

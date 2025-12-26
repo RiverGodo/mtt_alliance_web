@@ -1,0 +1,150 @@
+<div id="nav" class="main_tab">
+    <div style="position: relative;">
+        <div class="main_tab_back">
+            <img onclick="changeTab('home')" class="tabtopimg" src="/img/maintab/toptab.png" alt="">
+            <div class="main_tab_center flex_center">
+                <div onclick="changeTab('home')" id="home" class="main_tab_single">
+                    <p class="singletitles"><%= __('Home') %></p>
+                </div>
+                <div onclick="changeTab('aboutUs')" id="aboutUs" class="main_tab_single">
+                    <p class="singletitles"><%= __('About') %></p>
+                </div>
+                <div onmouseover="showMaintab(1)" onmouseout="hideMaintab(1)" id="talentDev" class="main_tab_single">
+                    <p class="singletitles"><%= __('Training') %></p>
+                </div>
+                <div onmouseover="showMaintab(2)" onmouseout="hideMaintab(2)" id="" class="main_tab_single">
+                    <p class="singletitles"><%= __('Innovation') %></p>
+                </div>
+                <div onclick="changeTab('member')" id="member" class="main_tab_single">
+                    <p class="singletitles"><%= __('Member') %></p>
+                </div>
+                <div onmouseover="showMaintab(3)" onmouseout="hideMaintab(3)" id="Countrys" class="main_tab_single">
+                    <p class="singletitles"><%= __('Institute') %></p>
+                </div>
+                <div onclick="changeTab('videoList')" id="videoList" class="main_tab_single">
+                    <p class="singletitles"><%= __('videoList') %></p>
+                </div>
+                <div onmouseover="showMaintab(4)" onmouseout="hideMaintab(4)" id="dataCenter" class="main_tab_single">
+                    <p class="singletitles"><%= __('Data') %></p>
+                </div>
+            </div>
+        </div>
+        <div class="over_main">
+            <div id="over4"  onmouseover="showMaintab(4)" onmouseout="hideMaintab(4)" class="over">
+                <div class="overmain">
+                    <div class="overmain_middle">
+                        <div onclick="changeTab('dataCenter')" class="overmain_middle_block">
+                            <div class="top">
+                                <img id="show1" src="/img/maintab/tab11.png" alt="">
+                                <img id="show2" src="/img/maintab/tab11s.png" alt="">
+                                <p>新冠肺炎专题</p>
+                            </div>
+                        </div>
+                        <div onclick="changeTab('relevantPolicy')" class="overmain_middle_block">
+                            <div class="top">
+                                <img id="show1" src="/img/maintab/tab12.png" alt="">
+                                <img id="show2" src="/img/maintab/tab12s.png" alt="">
+                                <p>相关政策文件</p>
+                            </div>
+                        </div>
+                        <div class="overmain_middle_block lock">
+                            <p class="newtext">新栏目敬请期待</p>
+                        </div>
+                        <div class="overmain_middle_block lock">
+                            <p class="newtext">新栏目敬请期待</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="over3"  onmouseover="showMaintab(3)" onmouseout="hideMaintab(3)" class="over">
+                <div class="overmain">
+                    <div class="overmain_middle">
+                        <div onclick="changeTab('country')" class="overmain_middle_block">
+                            <div class="top">
+                                <img id="show1" src="/img/maintab/tab7.png" alt="">
+                                <img id="show2" src="/img/maintab/tab7s.png" alt="">
+                                <p>乡村医生研究所</p>
+                            </div>
+                        </div>
+                        <div style="cursor: pointer;" onclick="alertMessage()" class="overmain_middle_block lock">
+                            <div class="top">
+                                <img src="/img/maintab/tab8.png" alt="">
+                                <p style="color: #6F859C;">健康咨询</p>
+                            </div>
+                        </div>
+                        <div style="cursor: pointer;" onclick="alertMessage()" class="overmain_middle_block lock">
+                            <div class="top">
+                                <img src="/img/maintab/tab9.png" alt="">
+                                <p style="color: #6F859C;">学科科室共建</p>
+                            </div>
+                        </div>
+                        <div style="cursor: pointer;" onclick="alertMessage()" class="overmain_middle_block lock">
+                            <div class="top">
+                                <img src="/img/maintab/tab10.png" alt="">
+                                <p style="color: #6F859C;">住院医师规范化培训</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="over2"  onmouseover="showMaintab(2)" onmouseout="hideMaintab(2)" class="over">
+                <div class="overmain">
+                    <div class="overmain_middle">
+                        <div style="cursor: pointer;" onclick="alertMessage()" class="overmain_middle_block lock">
+                            <div class="top">
+                                <img src="/img/maintab/tab4.png" alt="">
+                                <p style="color: #6F859C;">科研项目</p>
+                            </div>
+                        </div>
+                        <div style="cursor: pointer;" onclick="alertMessage()" class="overmain_middle_block lock">
+                            <div class="top">
+                                <img src="/img/maintab/tab5.png" alt="">
+                                <p style="color: #6F859C;">科研成果</p>
+                            </div>
+                        </div>
+                        <div style="cursor: pointer;" onclick="alertMessage()" class="overmain_middle_block lock">
+                            <div class="top">
+                                <img src="/img/maintab/tab6.png" alt="">
+                                <p style="color: #6F859C;">创新技术</p>
+                            </div>
+                        </div>
+                        <div class="overmain_middle_block lock">
+                            <p class="newtext">新栏目敬请期待</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div onmouseover="showMaintab(1)" onmouseout="hideMaintab(1)" id="over1" class="over">
+                <div class="overmain">
+                    <div class="overmain_middle">
+                        <div onclick="changeTab('inlandDev')" class="overmain_middle_block">
+                            <div class="top">
+                                <img id="show1" src="/img/maintab/tab1.png" alt="">
+                                <img id="show2" src="/img/maintab/tab1s.png" alt="">
+                                <p>国内培训</p>
+                            </div>
+                        </div>
+                        <div onclick="changeTab('talentDev')" class="overmain_middle_block">
+                            <div class="top">
+                                <img id="show1" src="/img/maintab/tab2.png" alt="">
+                                <img id="show2" src="/img/maintab/tab2s.png" alt="">
+                                <p>国际培训</p>
+                            </div>
+                        </div>
+                        <div onclick="changeTab('itemDev')" class="overmain_middle_block">
+                            <div class="top">
+                                <img id="show1" src="/img/maintab/tab3.png" alt="">
+                                <img id="show2" src="/img/maintab/tab3s.png" alt="">
+                                <p>项目回顾</p>
+                            </div>
+                        </div>
+                        <div class="overmain_middle_block lock">
+                            <p class="newtext">新栏目敬请期待</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div onclick="hideMaintabAll()" id="backblock" class="backblocks"></div> -->
+</div>

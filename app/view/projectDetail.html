@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>人才培养</title>
+    <link rel="stylesheet" href="/css/projectDetail.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+<body>
+    <div id="usnav" style="min-width:1200px;background: #f1f3f5;">
+        <% include ./component/header.html %>
+                <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="aboutus flex_center">
+            <div class="aboutus_left">
+                <div onclick="window.location.href='/talentDev?locale=zh-CN'" class="aboutus_left_single flex_center">
+                    <div id="tablaft1" style="background: #fff;" class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title">
+                        <p>国内培训</p>
+                        
+                    </div>
+                </div>
+                <div onclick="window.location.href='/talentDev?locale=zh-CN'" class="aboutus_left_single flex_center">
+                    <div id="tablaft2" style="background: #fff;"  class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title">
+                        <p>国际培训</p>
+                    </div>
+                </div>
+                <div onclick="window.location.href='/talentDev?locale=zh-CN'" class="aboutus_left_single flex_center">
+                    <div id="tablaft3"  class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title">
+                        <p>项目回顾</p>
+                    </div>
+                </div>
+            </div>
+            <div class="aboutus_right">
+                <div id="aboutus1" class="aboutus_right_main">
+                    <div class="paper_main">
+                        <div class="paper_main_title">
+                            <p>项目详情</p>
+                            <div class="top_back" onclick="window.location.href='/talentDev?locale=zh-CN'"><img style="vertical-align: middle;" src="/img/trainingDetail/back.png" alt=""> 返回</div>
+                        </div>
+                        <div class="time">
+                            <img width="20" style="vertical-align: middle;" height="20" src="/img/projectDetail/time.png" alt=""> <span>2019年</span>
+                        </div>
+                        <h2 class="title">中日医院管理及人文交流</h2>
+                        <p class="des">
+                            “2019中日医院管理和医学人文交流项目”由本单位会同日本项目组织方共同组织实施。该项目邀请三级医院领导和医院管理专家赴日本国立国际医疗中心、日本东京大学医院，东京都健康长寿医疗中心，龟田医疗中心等综合医疗机构进行短期交流；自2019年初以来我单位已成功举办了三期，约五十多位三级医院领导和医院管理专家参加了赴日交流。
+                        </p>
+                        <img width="700" height="380" src="/img/projectDetail/01.png" alt="">
+                        <p class="des">第一期团员拜访东京大学医学部附属医院</p>
+                        <img width="700" height="380" src="/img/projectDetail/02.png" alt="">
+                        <p class="des">团员在国立国际医疗研究中心医院进行交流</p>
+                        <img width="700" height="380" src="/img/projectDetail/03.png" alt="">
+                        <p class="des">第二期团员在东京大学校门前合影</p>
+                        <img width="700" height="380" src="/img/projectDetail/04.png" alt="">
+                        <p class="des">团员与川渕孝一教授合影</p>
+                        <img width="700" height="380" src="/img/projectDetail/05.png" alt="">
+                        <p class="des">团员和木村壯介教授合影</p>
+                        <img width="700" height="380" src="/img/projectDetail/06.png" alt="">
+                        <p class="des">第三期团员拜访东京都健康长寿医疗中心</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function changeAboutTab(id) {        
+        let desd = document.getElementsByClassName("aboutus_right_main")
+        let tabdsd = document.getElementsByClassName("aboutus_left_single_block")
+        for (let i = 0; i < desd.length; i++) {
+            desd[i].style.display = "none"
+        }
+        for (let p = 0; p < tabdsd.length; p++) {
+            tabdsd[p].style.background = "#ffffff"
+        }
+        document.getElementById("aboutus" + id).style.display = "block"
+        document.getElementById("tablaft" + id).style.background = "#2761CE"
+        document.documentElement.scrollTop = 0
+        document.body.scrollTop = 0
+
+    }
+    
+    window.onload = function () {
+        var nav = document.getElementById('usnav');
+        // var tabblog = nav.offsetTop - 70
+        // var center = document.querySelector(".center");
+        document.onscroll = function () {
+            // console.log(document.documentElement.scrollTop);
+            
+            // var distance = document.body.scrollTop || document.documentElement.scrollTop;
+            // if (distance > tabblog) {
+            //     nav.className = "main_tab tabfixed";
+            //     //nav置顶后 需将center向下移nav的宽度，否则影响样式
+            //     center.style.marginTop = "50px";
+            // } else {
+            //     center.style.marginTop = "0px";
+            //     nav.className = "main_tab";
+            // }
+        };
+        var btns = document.getElementsByClassName("btn")
+        for (let index = 0; index < btns.length; index++) {
+          const element = btns[index];
+          element.onclick = function(){
+            window.location.href = "/talentDev/trainingDetail?locale=zh-CN"
+          }
+        }
+    }
+</script>
+</html>

@@ -1,0 +1,96 @@
+.main_tab{
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 9;
+}
+.talents{
+    // margin-top: 70px;
+    .talents_top{
+        width: 1200px;
+        height: 59px;
+        margin: 0 auto;
+        // border-bottom: 1px solid #F0F3F6;
+        p{
+            font-size: 14px;
+            color: #01070D;
+            letter-spacing: 0;
+            cursor: pointer;
+        }
+        .select{
+            font-size: 14px;
+            color: #2761CE;
+            letter-spacing: 0;
+            line-height: 20px;
+        }
+        span{
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+    }
+    .talents_main{
+        .talents_main_title{
+            font-size: 36px;
+            color: #01070D;
+            letter-spacing: 0;
+            text-align: justify;
+            margin-top: 51px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        .talents_main_block{
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            .talents_main_block_single{
+                width: 380px;
+                margin-bottom: 50px;
+                cursor: pointer;
+                .hiden{
+                    width: 380px;
+                    height: 250px;
+                    overflow: hidden;  
+                }
+                img{
+                    width: 380px;
+                    height: 250px;
+                    border-radius: 5px;
+                    transition: all 0.6s;
+                }
+                img:hover{
+                    transform: scale(1.4);
+                }
+                .title{
+                    font-size: 20px;
+                    color: #01070D;
+                    letter-spacing: 0;
+                    text-align: justify;
+                    line-height: 34px;
+                    margin-top: 20px;
+                    margin-bottom: 15px;
+                }
+                .desc{
+                    font-size: 14px;
+                    color:rgba(1,7,13,1);
+                    letter-spacing: 0;
+                    text-align: justify;
+                    line-height: 25px;
+                    height: 75px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                }
+            }
+        }
+        .talents_main_block::after{
+            content: "";
+            width: 380px;
+        }
+    }
+}

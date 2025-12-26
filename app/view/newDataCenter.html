@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>资料中心</title>
+    <link rel="stylesheet" href="/css/newDataCenter.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="datacenter">
+            <div class="datacenter_top flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <p onclick="changeRight(parseInt('<%= type %>'),'999')">新冠肺炎专题</p>
+                <span>/</span>
+                <p onclick="changeRight(parseInt('<%= type %>'),'999')" id="textderect">文本资料</p>
+                <span>/</span>
+                <p style="color: #2761CE;" id="innerHt">Clincal Protocols for Diagnosis and Treatment of COVID-19 </p>
+            </div>
+            <div class="datacenter_main_right_top">
+                <div onclick="handleJumpTab(1)" id="datatab1" class="tab_single tabselect">
+                    <p>文本资料</p>
+                </div>
+                <div onclick="handleJumpTab(2)" id="datatab2" class="tab_single">
+                    <p>演示文稿</p>
+                </div>
+                <div onclick="handleJumpTab(3)" id="datatab3" class="tab_single">
+                    <p>视频文件</p>
+                </div>
+            </div>
+            <% if(type == 3){ %> 
+                <div id="toptype3" class="datacenter_main">
+                    <div class="datacenter_main_left">
+                        <div onclick="changeRight(3,'999')" id="dataright999" class="datacenter_main_left_single">
+                            <p>All</p>
+                        </div>
+                        <% for (let i = 0; i < getDCType.length; i++) { %>
+                            <div onclick="changeRight(3,'<%= getDCType[i].id %>')" id="dataright<%= getDCType[i].id %>" class="datacenter_main_left_single">
+                                <p><%= getDCType[i].name %> </p>
+                            </div>
+                        <% } %>
+                    </div>
+                    <div class="datacenter_main_right">
+                        <div id="datatype999" style="display: none;" class="datatext datavideo datafor">
+                            <% for (let p = 0; p < allList.video_list.length; p++) { %>
+                                <div onclick="handleNewDataDetial(3,'<%= allList.video_list[p].id %>')" class="datavideo_single">
+                                    <div class="datavideo_single_top">
+                                        <img class="back_img" src="<%= allList.video_list[p].cover_img %>" alt="">
+                                        <img class="playvideo" src="/img/newDataCenter/play.png" alt="">
+                                    </div>
+                                    <p><%= allList.video_list[p].title %></p>
+                                </div>
+                            <% } %>
+                        </div>
+                        <% for (let i = 0; i < getDCType.length; i++) { %>
+                            <div id="datatype<%= getDCType[i].id %>" style="display: none;" class="datatext datavideo datafor">
+                                <% for (let p = 0; p < rightList[i].data.video_list.length; p++) { %>
+                                    <div onclick="handleNewDataDetial(3,'<%= rightList[i].data.video_list[p].id %>')" class="datavideo_single">
+                                        <div class="datavideo_single_top">
+                                            <img class="back_img" src="<%= rightList[i].data.video_list[p].cover_img %>" alt="">
+                                            <img class="playvideo" src="/img/newDataCenter/play.png" alt="">
+                                        </div>
+                                        <p><%= rightList[i].data.video_list[p].title %></p>
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% } %> 
+                    </div>
+                </div>
+            <% }else if(type == 2){ %> 
+                <div id="toptype2" class="datacenter_main">
+                    <div class="datacenter_main_left">
+                        <div onclick="changeRight(2,'999')" id="dataright999" class="datacenter_main_left_single">
+                            <p>All</p>
+                        </div>
+                        <% for (let i = 0; i < getDCType.length; i++) { %>
+                            <div onclick="changeRight(2,'<%= getDCType[i].id %>')" id="dataright<%= getDCType[i].id %>" class="datacenter_main_left_single">
+                                <p><%= getDCType[i].name %> </p>
+                            </div>
+                        <% } %>
+                    </div>
+                    <div class="datacenter_main_right">
+                        <div id="datatype999" style="display: none;" class="datatext datafor">
+                            <% for (let p = 0; p < allList.ppt_list.length; p++) { %>
+                                <div onclick="handleNewDataDetial(2,'<%= allList.ppt_list[p].id %>')" class="datatext_single">
+                                    <div class="datatext_single_top">
+                                        <div class="cycle"></div>
+                                        <p><%= allList.ppt_list[p].title %></p>
+                                    </div>
+                                    <p class="time"><%= helper.relativeTime(allList.ppt_list[p].create_time,'YYYY·MM·DD') %></p>
+                                </div>
+                            <% } %>
+                        </div>
+                        <% for (let i = 0; i < getDCType.length; i++) { %>
+                            <div id="datatype<%= getDCType[i].id %>" style="display: none;" class="datatext datafor">
+                                <% for (let p = 0; p < rightList[i].data.ppt_list.length; p++) { %>
+                                    <div onclick="handleNewDataDetial(2,'<%= rightList[i].data.ppt_list[p].id %>')" class="datatext_single">
+                                        <div class="datatext_single_top">
+                                            <div class="cycle"></div>
+                                            <p><%= rightList[i].data.ppt_list[p].title %></p>
+                                        </div>
+                                        <p class="time"><%= helper.relativeTime(rightList[i].data.ppt_list[p].create_time,'YYYY·MM·DD') %></p>
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            <% }else{ %> 
+                <div id="toptype1" class="datacenter_main">
+                    <div class="datacenter_main_left">
+                        <div onclick="changeRight(1,'999')" id="dataright999" class="datacenter_main_left_single">
+                            <p>All</p>
+                        </div>
+                        <% for (let i = 0; i < getDCType.length; i++) { %>
+                            <div onclick="changeRight(1,'<%= getDCType[i].id %>')" id="dataright<%= getDCType[i].id %>" class="datacenter_main_left_single">
+                                <p><%= getDCType[i].name %> </p>
+                            </div>
+                        <% } %>
+                    </div>
+                    <div class="datacenter_main_right">
+                        <div id="datatype999" style="display: none;" class="datatext datafor">
+                            <% for (let p = 0; p < allList.word_list.length; p++) { %>
+                                <div onclick="handleNewDataDetial(1,'<%= allList.word_list[p].id %>')" class="datatext_single">
+                                    <div class="datatext_single_top">
+                                        <div class="cycle"></div>
+                                        <p><%= allList.word_list[p].title %></p>
+                                    </div>
+                                    <p class="time"><%= helper.relativeTime(allList.word_list[p].create_time,'YYYY·MM·DD') %></p>
+                                </div>
+                            <% } %>
+                        </div>
+                        <% for (let i = 0; i < getDCType.length; i++) { %>
+                            <div id="datatype<%= getDCType[i].id %>" style="display: none;" class="datatext datafor">
+                                <% for (let p = 0; p < rightList[i].data.word_list.length; p++) { %>
+                                    <div onclick="handleNewDataDetial(1,'<%= rightList[i].data.word_list[p].id %>')" class="datatext_single">
+                                        <div class="datatext_single_top">
+                                            <div class="cycle"></div>
+                                            <p><%= rightList[i].data.word_list[p].title %></p>
+                                        </div>
+                                        <p class="time"><%= helper.relativeTime(rightList[i].data.word_list[p].create_time,'YYYY·MM·DD') %></p>
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            <% } %> 
+        </div>
+        <% include ./component/footer.html %>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function handleJumpTab(type) {
+        window.location.href = "/dataCenter?type=" + type
+    }
+    function changeDataTab(id) {
+        let textdec = document.getElementById('textderect')
+        let datablock = document.getElementsByClassName('datacenter_main')
+        let datatab = document.getElementsByClassName('tab_single')
+        for (let p = 0; p < datablock.length; p++) {
+            datablock[p].style.display = "none"
+        }
+        for (let d = 0; d < datatab.length; d++) {
+            datatab[d].className = "tab_single"
+        }
+        document.getElementById('toptype' + id).style.display = "flex"
+        document.getElementById('datatab' + id).className = "tab_single tabselect"
+        switch (id) {
+            case 1:
+                textdec.innerHTML = "文本资料"
+                break;
+            case 2:
+                textdec.innerHTML = "演示文稿"
+                break;
+            case 3:
+                textdec.innerHTML = "视频文件"
+                break;
+        }
+    }
+    changeDataTab(parseInt('<%= type %>'))
+    function changeRight(type,id) {
+        document.getElementById('innerHt').innerHTML = document.getElementById('dataright' + id).childNodes[1].innerHTML
+        let dataright = document.getElementsByClassName('datacenter_main_left_single')
+        for (let t = 0; t < dataright.length; t++) {
+            dataright[t].className = 'datacenter_main_left_single'
+        }
+        document.getElementById('dataright' + id).className = "datacenter_main_left_single select"
+        if (type > 2) {
+            let datavideo = document.getElementsByClassName('datavideo')
+            for (let j = 0; j < datavideo.length; j++) {
+                datavideo[j].style.display = "none"
+            }
+            document.getElementById("datatype" + id).style.display = "flex"
+        } else {
+            let datatext = document.getElementsByClassName('datatext')
+            for (let i = 0; i < datatext.length; i++) {
+                datatext[i].style.display = "none"
+            }
+            document.getElementById("datatype" + id).style.display = "block"
+        }
+    }
+
+    function handleNewDataDetial(type,id){
+        window.location.href = "/newDataDetial?type="+type+"&id="+id
+    }
+
+    changeRight(parseInt('<%= type %>'),'<%= id %>')
+    
+    
+</script>
+
+</html>

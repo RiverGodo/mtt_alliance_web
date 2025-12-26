@@ -1,0 +1,31 @@
+<script>
+    var mainindx = GetQueryString("page") ? GetQueryString("page") : 1
+    document.getElementById("pagnumber" + mainindx).className = "pag_none pag_select"
+    var pagblock = document.getElementsByClassName("pag_none")
+    function pagingLeft() {
+        if (mainindx != 1) {
+            mainindx = parseInt(mainindx) - 1
+            window.location.href = window.location.href.split("?")[0] + "?page=" + mainindx
+        }
+    }
+    function pagingRight() {
+        if (mainindx != pagblock.length) {
+            mainindx = parseInt(mainindx) + 1
+            window.location.href = window.location.href.split("?")[0] + "?page=" + mainindx
+        }
+    }
+    function jumpPage(index) {
+        mainindx = index
+        window.location.href = window.location.href.split("?")[0] + "?page=" + mainindx
+    }
+    function GetQueryString(name) {
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);//search,查询？后面的参数，并匹配正则
+        if(r!=null)return  unescape(r[2]); return null;
+    }
+    function getKey() {
+        if(event.keyCode==13){
+            window.location.href = window.location.href.split("?")[0] + "?page=" + document.getElementById("key").value
+        }   
+    }
+</script>

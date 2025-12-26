@@ -1,0 +1,152 @@
+<script>
+    axios.post("/setCookies", {
+        title: "locale",
+        data: 'zh-cn'
+    }).then(function (res) {
+    //    console.log(res);
+    })
+    if (!Cookies.get("locale")) {
+        axios.post("/setCookies", {
+            title: "locale",
+            data: 'zh-cn'
+        }).then(function (res) {
+            window.location.reload()
+        })
+    } else {
+        document.getElementById(Cookies.get("locale")).className = "select language"
+    }
+
+    switch (window.location.href.split("?")[0].split("/")[3]) {
+        case 'home':
+            document.getElementById('home').className = "main_tab_single tabselect"
+            break;
+        case 'aboutUs':
+            document.getElementById('aboutUs').className = "main_tab_single tabselect"
+            break;
+        case 'talentDev':
+            document.getElementById('talentDev').className = "main_tab_single tabselect"
+            break;
+        case 'talentDevDetial':
+            document.getElementById('talentDev').className = "main_tab_single tabselect"
+            break;
+        case 'itemDevDetial':
+            document.getElementById('talentDev').className = "main_tab_single tabselect"
+            break;
+        case 'itemDev':
+            document.getElementById('talentDev').className = "main_tab_single tabselect"
+            break;
+        case 'inlandDev':
+            document.getElementById('talentDev').className = "main_tab_single tabselect"
+            break;
+        case 'inlandDevDetial':
+            document.getElementById('talentDev').className = "main_tab_single tabselect"
+            break;
+        case 'talentDevDetailSimple':
+            document.getElementById('talentDev').className = "main_tab_single tabselect"
+            break;
+        case 'dataCenter':
+            document.getElementById('dataCenter').className = "main_tab_single tabselect"
+            break;
+        case 'newDataDetial':
+            document.getElementById('dataCenter').className = "main_tab_single tabselect"
+            break;
+        case 'relevantPolicy':
+            document.getElementById('dataCenter').className = "main_tab_single tabselect"
+            break;
+        case 'policyDetial':
+            document.getElementById('dataCenter').className = "main_tab_single tabselect"
+            break;
+        case 'member':
+            document.getElementById('member').className = "main_tab_single tabselect"
+            break;
+        case 'country':
+            document.getElementById('Countrys').className = "main_tab_single tabselect"
+            break;
+        case 'videoList':
+            document.getElementById('videoList').className = "main_tab_single tabselect"
+            break;
+        default:
+            document.getElementsByClassName("main_tab_single")[0].className = "main_tab_single tabselect"
+            break;
+    }
+
+    function changeLanguage(name) {
+        // Cookies.set('locale', name)
+        axios.post("/setCookies", {
+            title: "locale",
+            data: name
+        }).then(function (res) {
+            window.location.reload()
+        })
+        // window.location.href = window.location.href.split("?locale=")[0] + "?locale=" + name
+    }
+
+    function changeTab(name) {
+        window.location.href = "/" + name
+        // console.log(window.location.href.split("?")[1]);
+        // window.location.href = "/"+name+"?"+window.location.href.split("?")[1]
+    }
+
+    function showMaintab(id) {
+        document.getElementById('searching').style.display = "none"
+        move()
+        hideMaintabAll()
+        document.getElementById('over' + id).style.maxHeight = "200px"
+        // document.getElementById('backblock').style.display = "block"
+    }
+
+    function hideMaintab(id) {
+        document.getElementById('over' + id).style.maxHeight = "0px"
+        // document.getElementById('backblock').style.display = "none"
+    }
+
+    function hideMaintabAll() {
+        let overtabs = document.getElementsByClassName('over')
+        for (let h = 0; h < overtabs.length; h++) {
+            overtabs[h].style.maxHeight = "0px"
+        }
+        // document.getElementById('backblock').style.display = "none"
+    }
+
+    function handleMain() {
+        window.location.href = "/home"
+    }
+
+    function jumpHref(href) {
+        window.open(href)
+    }
+
+    function jumpMyHref(href) {
+        window.location.href = href
+    }
+
+    function alertMessage() {
+        alert('此项目正在建设中，敬请期待')
+    }
+
+
+    if (window.location.href.split("?")[0].split("/")[3]) {
+        if (window.location.href.split("?")[0].split("/")[3] != 'home') {
+            var nav = document.getElementById('nav');
+            var showtab = document.getElementById('showtab')
+            var defaultTop = document.documentElement.scrollTop || document.body.scrollTop;
+            if (defaultTop == 0) {
+                nav.className = "main_tab";
+                showtab.style.display = "block";
+            } else {
+                nav.className = "main_tab tabfixed";
+                showtab.style.display = "none";
+            }
+            window.onscroll = function () {
+                var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                if (scrollTop > 0) {
+                    nav.className = "main_tab tabfixed";
+                    showtab.style.display = "none";
+                } else {
+                    nav.className = "main_tab";
+                    showtab.style.display = "block";
+                }
+            }
+        }
+    }
+</script>

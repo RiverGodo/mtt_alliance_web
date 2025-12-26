@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>医学人才培养联盟</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/swiper.min.css">
+    <script src="/static/js/swipermain.js"></script>
+</head>
+
+<body>
+    <div style="min-width:1200px">
+        <% include ./component/header.html %>
+        <div class="back_img" style="background: url(/img/index/backimg.png) no-repeat; background-size: auto 100%;background-position: center;"></div>
+        <!-- <img  src="/img/index/backimg.png" alt=""> -->
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="center">
+            <div class="special">
+                <img class="special_back" src="/img/index/specialback.png" alt="">
+                <div class="special_center">
+                    <div class="special_title flex_center">
+                        <div class="special_title_line"></div>
+                        <p><%= __('COVID') %> </p>
+                        <div class="special_title_line"></div>
+                    </div>
+                    <div class="special_main flex_center">
+                        <div class="special_main_left">
+                            <img class="special_main_left_img" src="/img/index/special1.png" alt="">
+                            <p class="special_main_left_title"><%= __('Epidemic Prevention') %></p>
+                            <div onclick="jumpUrl('https://covid19.21wecan.com/covid19en/index.shtml')" class="special_main_left_button flex_center">
+                                <p><%= __('China Experience Base') %></p>
+                                <img src="/img/index/rightarrow.png" alt="">
+                            </div>
+                        </div>
+                        <div class="special_main_right">
+                            <div class="special_main_right_top flex_center">
+                                <div onclick="jumpUrl('http://medjournals.cn/COVID-19/index.do;jsessionid=D827C0A3A4703736D89B7EAF42CC2427')" class="special_main_right_top_single">
+                                    <img src="/img/index/special2.png" alt="">
+                                    <p><%= __('Projects and Achievements') %></p>
+                                </div>
+                                <div onclick="jumpUrl('https://www.fmprc.gov.cn/mfa_eng/topics_665678/kjgzbdfyyq/')" class="special_main_right_top_single">
+                                    <img src="/img/index/special3.png" alt="">
+                                    <p><%= __('Foreign Ministry News') %></p>
+                                </div>
+                                <div onclick="jumpUrl('http://en.nhc.gov.cn/2020-03/22/c_78091.htm')" class="special_main_right_top_single">
+                                    <img src="/img/index/special4.png" alt="">
+                                    <p><%= __('Health Committee News') %></p>
+                                </div>
+                            </div>
+                            <div onclick="jumpUrl('https://covid19consulting.alliancebrh.com')" class="special_main_right_end">
+                                <img src="/img/index/special5.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="notice">
+                <p class="notice_title">
+                    <%= __('Notice Announcement') %>
+                </p>
+                <div class="notice_main ">
+                    <img style="display: none;" id="leftarrow" onclick="lastSwiper()" class="left_arrow"
+                        src="/img/index/blockleftarrow.png" alt="">
+                    <img class="right_arrow" id="rightarrow" onclick="nextSwiper()" src="/img/index/blockrightarrow.png"
+                        alt="">
+                    <div id="swiperCenter" style="transition-duration: 300ms;" class="notice_main_center flex_center">
+                        <div class="notice_main_single">
+                            <div class="notice_main_single_top">
+                                <img src="/img/index/video/video1.png" alt="">
+                                <p class="righttop">人才培养</p>
+                                <div class="timeblock flex_center">
+                                    <div class="timeblock_single">
+                                        <p>4</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>月</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>10</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>日</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notice_main_single_end">
+                                <div class="notice_main_single_title">
+                                    <p>命运与共，全球战“疫”——海外华人华侨视频连线专题交流会</p>
+                                </div>
+                                <div class="notice_main_single_desc">
+                                    <p>我国经过两个多月的艰苦卓绝的新冠肺炎疫情防控全民战争、总体战和阻击战，取得阶段性成果…</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notice_main_single">
+                            <div class="notice_main_single_top">
+                                <img src="/img/index/video/video2.png" alt="">
+                                <p class="righttop">人才培养</p>
+                                <div class="timeblock flex_center">
+                                    <div class="timeblock_single">
+                                        <p>4</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>月</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>10</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>日</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notice_main_single_end">
+                                <div class="notice_main_single_title">
+                                    <p>命运与共，全球战“疫”——海外华人华侨视频连线专题交流会</p>
+                                </div>
+                                <div class="notice_main_single_desc">
+                                    <p>我国经过两个多月的艰苦卓绝的新冠肺炎疫情防控全民战争、总体战和阻击战，取得阶段性成果…</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notice_main_single">
+                            <div class="notice_main_single_top">
+                                <img src="/img/index/video/video3.png" alt="">
+                                <p class="righttop">人才培养</p>
+                                <div class="timeblock flex_center">
+                                    <div class="timeblock_single">
+                                        <p>4</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>月</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>10</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>日</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notice_main_single_end">
+                                <div class="notice_main_single_title">
+                                    <p>命运与共，全球战“疫”——海外华人华侨视频连线专题交流会</p>
+                                </div>
+                                <div class="notice_main_single_desc">
+                                    <p>我国经过两个多月的艰苦卓绝的新冠肺炎疫情防控全民战争、总体战和阻击战，取得阶段性成果…</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notice_main_single">
+                            <div class="notice_main_single_top">
+                                <img src="/img/index/video/video4.png" alt="">
+                                <p class="righttop">人才培养</p>
+                                <div class="timeblock flex_center">
+                                    <div class="timeblock_single">
+                                        <p>4</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>月</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>10</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>日</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notice_main_single_end">
+                                <div class="notice_main_single_title">
+                                    <p>命运与共，全球战“疫”——海外华人华侨视频连线专题交流会</p>
+                                </div>
+                                <div class="notice_main_single_desc">
+                                    <p>我国经过两个多月的艰苦卓绝的新冠肺炎疫情防控全民战争、总体战和阻击战，取得阶段性成果…</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="notice_main_single">
+                            <div class="notice_main_single_top">
+                                <img src="/img/index/video/video5.png" alt="">
+                                <p class="righttop">人才培养</p>
+                                <div class="timeblock flex_center">
+                                    <div class="timeblock_single">
+                                        <p>4</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>月</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>10</p>
+                                    </div>
+                                    <div class="timeblock_single">
+                                        <p>日</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notice_main_single_end">
+                                <div class="notice_main_single_title">
+                                    <p>命运与共，全球战“疫”——海外华人华侨视频连线专题交流会</p>
+                                </div>
+                                <div class="notice_main_single_desc">
+                                    <p>我国经过两个多月的艰苦卓绝的新冠肺炎疫情防控全民战争、总体战和阻击战，取得阶段性成果…</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="news">
+                <div class="news_top">
+                    <p class="news_top_title"><%= __('Alliance activities') %></p>
+                    <!-- <div class="news_top_right flex_center">
+                        <p><%= __('more') %></p>
+                        <img src="/img/index/more.png" alt="">
+                    </div> -->
+                </div>
+                <div class="news_end flex_center">
+                    <div class="news_swiper">
+                        <!-- <img class="testswiper" src="/img/index/video/video1.png" alt=""> -->
+                        <div style="width: 590px;overflow: hidden;height: 400px;position: relative;" class="swiper3">
+                            <div class="swiper-wrapper">
+                                <div style="cursor: pointer;" onclick="handleActive()" class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video3.png" alt="">
+                                    <div class="swiper_title flex_center">
+                                        <div class="singup">
+                                            <span>报名中</span>
+                                        </div>
+                                        <p>2020年联盟年会</p>
+                                    </div>
+                                </div>
+                                <!-- <div class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video2.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>2020年联盟年会</p>
+                                    </div>
+                                </div> -->
+                                <div style="cursor: pointer;" onclick="handleActive()" class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video3.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>2020年联盟年会</p>
+                                    </div>
+                                </div>
+                                <!-- <div class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video4.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>2020年联盟年会</p>
+                                    </div>
+                                </div> -->
+                                <div style="cursor: pointer;" onclick="handleActive()" class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video5.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>2020年联盟年会</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                    <div class="news_end_right">
+                        <div class="new_list_single_top flex_center">
+                            <p class="new_list_single_top_title"><%= __('ACTIVITIES') %></p>
+                            <div onclick="handleAllActive()" class="new_list_single_top_right flex_center">
+                                <p><%= __('more') %></p>
+                                <img src="/img/index/more.png" alt="">
+                            </div>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">新冠肺炎疫情带给我们的反思与启示</p>
+                            <p class="time">1小时前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">新冠肺炎临床救治中的团队合作专题培训</p>
+                            <p class="time">3小时前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">新冠肺炎疫情：知与行——基层医生能力提升专题培训</p>
+                            <p class="time">1天前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">中国新冠疫情防控经验国际分享交流会</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">命运与共 全球战“疫”——海外学子视频连线专题交流会</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">命运与共 全球战“疫”海外华人华侨视频连线专题交流会</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">命运与共 全球战“疫”新冠肺炎临床诊疗技术国际交流会</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">连线海外华人华侨，“华美经验”助力科学抗疫</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <!-- <div class="new_list_single flex_center">
+                            <p class="title">中国与新加坡就开展防疫合作及确保供应链畅通达成共识</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">中央指导组：坚持防放并举　加强常态化精准化</p>
+                            <p class="time">04-08</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <div class="news">
+                <div class="news_top">
+                    <p class="news_top_title"><%= __('News Information') %></p>
+                    <!-- <div class="news_top_right flex_center">
+                        <p><%= __('more') %></p>
+                        <img src="/img/index/more.png" alt="">
+                    </div> -->
+                </div>
+                <div class="news_end flex_center">
+                    <div class="news_swiper">
+                        <!-- <img class="testswiper" src="/img/index/video/video1.png" alt=""> -->
+                        <div style="width: 590px;overflow: hidden;height: 400px;position: relative;" class="swiper3">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video1.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video2.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video3.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video4.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <img class="firstswip" src="/img/index/video/video5.png" alt="">
+                                    <div class="swiper_title">
+                                        <p>“一带一路”医学人才培养联盟在江西成立</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                    <div class="news_end_right">
+                        <div class="new_list_single_top flex_center">
+                            <p class="new_list_single_top_title"><%= __('DYNAMIC') %></p>
+                            <div onclick="handleNewsList()" class="new_list_single_top_right flex_center">
+                                <p><%= __('more') %></p>
+                                <img src="/img/index/more.png" alt="">
+                            </div>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">“一带一路”医学人才培养联盟在江西成立</p>
+                            <p class="time">1小时前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">全球超200家机构加入“一带一路”医学人才培养联盟</p>
+                            <p class="time">3小时前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">第四期-中国新冠肺炎疫情防控经验国际分享交流会人民网报道</p>
+                            <p class="time">1天前</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">习近平在二十国集团领导人应对新冠肺炎特别峰会上发表重要讲话</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">第五期-命运与共 全球战“疫”海外学子视频连线抗疫专题交流会…</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">第六期 -命运与共 全球战“疫” 海外华人华侨视频连线抗疫专题…</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">新冠肺炎疫情防控海外华人华侨互联网资讯平台启动  规划发展与…</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">“一带一路”医学人才培养联盟在江西九江成立</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <!-- <div class="new_list_single flex_center">
+                            <p class="title">中国与新加坡就开展防疫合作及确保供应链畅通达成共识</p>
+                            <p class="time">04-08</p>
+                        </div>
+                        <div class="new_list_single flex_center">
+                            <p class="title">中央指导组：坚持防放并举　加强常态化精准化</p>
+                            <p class="time">04-08</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <div class="videos">
+                <div class="news_top">
+                    <p class="news_top_title"><%= __('Featured Videos') %></p>
+                    <div onclick="handleVideoList()" class="news_top_right flex_center">
+                        <p><%= __('more') %></p>
+                        <img src="/img/index/more.png" alt="">
+                    </div>
+                </div>
+                <div class="videos_main">
+                    <div class="videos_main_single">
+                        <div class="videos_main_single_top">
+                            <img class="backimg" src="/img/index/video/video1.png" alt="">
+                            <img class="Country" src="/img/index/China.png" alt="">
+                            <img class="play" src="/img/index/play.png" alt="">
+                        </div>
+                        <div class="videos_main_single_end">
+                            <p>命运与共 全球战“疫” 海外华人华侨视频连线专题交流</p>
+                        </div>
+                    </div>
+                    <div class="videos_main_single">
+                        <div class="videos_main_single_top">
+                            <img class="backimg" src="/img/index/video/video2.png" alt="">
+                            <img class="Country" src="/img/index/Britain.png" alt="">
+                            <img class="play" src="/img/index/play.png" alt="">
+                        </div>
+                        <div class="videos_main_single_end">
+                            <p>命运与共 全球战“疫” 新冠肺炎临床诊疗技术国际交流会</p>
+                        </div>
+                    </div>
+                    <div class="videos_main_single">
+                        <div class="videos_main_single_top">
+                            <img class="backimg" src="/img/index/video/video3.png" alt="">
+                            <img class="Country" src="/img/index/China.png" alt="">
+                            <img class="play" src="/img/index/play.png" alt="">
+                        </div>
+                        <div class="videos_main_single_end">
+                            <p>命运与共 全球战“疫” 新冠肺炎临床诊疗技术国际交流会</p>
+                        </div>
+                    </div>
+                    <div class="videos_main_single">
+                        <div class="videos_main_single_top">
+                            <img class="backimg" src="/img/index/video/video4.png" alt="">
+                            <img class="Country" src="/img/index/China.png" alt="">
+                            <img class="play" src="/img/index/play.png" alt="">
+                        </div>
+                        <div class="videos_main_single_end">
+                            <p>命运与共 全球战“疫”</p>
+                        </div>
+                    </div>
+                    <div class="videos_main_single">
+                        <div class="videos_main_single_top">
+                            <img class="backimg" src="/img/index/video/video5.png" alt="">
+                            <img class="Country" src="/img/index/China.png" alt="">
+                            <img class="play" src="/img/index/play.png" alt="">
+                        </div>
+                        <div class="videos_main_single_end">
+                            <p>中国新冠疫情防控经验国际分享交流会</p>
+                        </div>
+                    </div>
+                    <div class="videos_main_single">
+                        <div class="videos_main_single_top">
+                            <img class="backimg" src="/img/index/video/video6.png" alt="">
+                            <img class="Country" src="/img/index/China.png" alt="">
+                            <img class="play" src="/img/index/play.png" alt="">
+                        </div>
+                        <div class="videos_main_single_end">
+                            <p>新冠肺炎疫情 知与行-基层医生能力提升专题培训</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer.html %>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+
+    var mySwiper = new Swiper('.swiper3', {
+        autoplay: true,
+        loop: true,
+        pagination: {
+            el: '.swiper-pagination',
+            type: 'bullets',
+            clickable: true
+        },
+    });
+    
+
+    var swiperIndex = 0
+    var swiperCount = 5    
+    function nextSwiper() {
+        if (swiperIndex < swiperCount - 3) {
+            swiperIndex = swiperIndex + 1
+            document.getElementById('swiperCenter').style.transform = "translate3d(-" + swiperIndex * 408 +
+                "px, 0px, 0px)"
+        }
+        if (swiperIndex == swiperCount - 3) {
+            document.getElementById('rightarrow').style.display = "none"
+        }
+        document.getElementById('leftarrow').style.display = "block"
+    }
+
+    function lastSwiper() {
+        if (swiperIndex > 0) {
+            swiperIndex = swiperIndex - 1
+            document.getElementById('swiperCenter').style.transform = "translate3d(-" + swiperIndex * 408 +
+                "px, 0px, 0px)"
+        }
+        if (swiperIndex == 0) {
+            document.getElementById('leftarrow').style.display = "none"
+        }
+        document.getElementById('rightarrow').style.display = "block"
+    }
+
+    function jumpUrl(url) {
+        window.open(url)
+    }
+
+    function handleActive() {
+        window.location.href = "/meetingDetial"
+    }
+
+    function handleAllActive() {
+        window.location.href = "/allActive"
+    }
+
+    function handleVideoList() {
+        window.location.href = "/videoList"
+    }
+
+    function handleNewsList() {
+        window.location.href = "/newsList"
+    }
+
+</script>
+
+</html>

@@ -1,0 +1,19 @@
+<div class="paging flex_center">
+    <div class="paging_left">
+        <p>共 <%= count %> 条</p>
+    </div>
+    <div class="paging_main flex_center">
+        <img onclick="pagingLeft()" class="left" src="/img/paging/leftarrow.png" alt="">
+        <%  for (let i = 0; i < listLength; i++) { %> 
+            <p onclick="jumpPage(<%= i+1 %>)" class="pag_none" id="pagnumber<%= i+1 %>"><%= i+1 %></p>
+        <% } %> 
+        <img onclick="pagingRight()" class="right" src="/img/paging/rightarrow.png" alt="">
+    </div>
+    <div class="paging_right flex_center">
+        <p>跳至</p>
+        <div class="paging_right_block">
+            <input id="key" onkeypress="getKey()" type="text" value="1" placeholder="">
+        </div>
+        <p>页</p>
+    </div>
+</div>

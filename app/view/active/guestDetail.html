@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <% include ../component/component_meta.html %>
+  <% include ../component/component_css.html %>
+  <title>嘉宾详情</title>
+  <link rel="stylesheet" href="/css/active/meetingDetial.css">
+  <link rel="stylesheet" href="/css/active/guestDetail.css">
+  <link rel="stylesheet" href="/css/maintab.css">
+</head>
+
+<body>
+  <div id="usnav" style="min-width:1200px;background: #ffffff;">
+    <% include ../component/header.html %>
+    <% include ../component/maintab.html %>
+    <% include ../component/search_wind.html %>
+    <!-- <div style="height: 200px;width: 100%;position: fixed;top:0;background: #fff;z-index: 3;" class="blocks_center"> -->
+    <div class="close_block">
+        <div class="line"></div>
+        <img onclick="jumpMyHref('/meetingDetial/2019?type=2')" class="close1" src="/img/active/close2.png" alt="">
+        <img onclick="jumpMyHref('/meetingDetial/2019?type=2')" class="close2" src="/img/active/close1.png" alt="">
+    </div>
+  </div>
+  <div class="bread">
+    <div class="line">
+      <span class="bread_item_default" onclick="jumpMyHref('/home')">首页 /</span> <span class="bread_item_default">联盟年会 /</span>
+      <span onclick="jumpMyHref('/meetingDetial/2019')" class="bread_item_default">2019年会 /</span><span class="bread_item_default" onclick="jumpMyHref('/meetingDetial/2019?type=2')">会议嘉宾 /</span> <span class="bread_item_default bread_item_active">嘉宾介绍</span>
+    </div>
+  </div>
+
+  <div class="guest_wrapper" id="guest_wrapper">
+    <div class="short_info">
+      <div class="head_img">
+        <img width="150" height="150" src="<%=guestInfo.head_img%>" alt="">
+      </div>
+      <div class="info">
+        <h1 class="info_item name"><%=guestInfo.name%></h1>
+        <p class="info_item introduction">
+          <%=guestInfo.short_describe%>
+        </p>
+      </div>
+    </div>
+    <div class="des" id="des">
+      <%-guestInfo.describe%>
+    </div>
+  </div>
+
+  </div>
+
+  <% include ../component/footer_copyright.html %>
+  </div>
+</body>
+<% include ../component/component_js.html %>
+<script>
+  function changeAboutTab(idx) {
+    if (idx === 4 || idx === 5) {
+      return
+    }
+    $(".aboutus_left_single_default").each(function (index, element) {
+      $(element).removeClass("aboutus_left_single")
+      if (idx === index) {
+        $(element).addClass("aboutus_left_single")
+      }
+    })
+    $(".aboutus_left_single_block_default").each(function (index, element) {
+      $(element).removeClass("aboutus_left_single_block")
+      if (idx === index) {
+        $(element).addClass("aboutus_left_single_block")
+      }
+    })
+    $(".aboutus_right_main").each(function (index, element) {
+      $(element).css("display", "none");
+      if (idx === index) {
+        $(element).css("display", "block");
+      }
+    })
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
+  }
+
+  function changeActiveTab(id) {
+    switch (id) {
+      case 1:
+        document.documentElement.scrollTop = 0
+        document.body.scrollTop = 0
+        break;
+      case 2:
+        document.documentElement.scrollTop = 1920
+        document.body.scrollTop = 1920
+        break;
+      case 3:
+        document.documentElement.scrollTop = 3810
+        document.body.scrollTop = 3810
+        break;
+      case 4:
+        document.documentElement.scrollTop = 4490
+        document.body.scrollTop = 4490
+        break;
+    }
+    let activeimg = document.getElementsByClassName("active_right_single")
+    for (let k = 0; k < activeimg.length; k++) {
+      activeimg[k].className = "active_right_single flex_center"
+    }
+    document.getElementById("activetype" + id).className = "active_right_single selected flex_center"
+  }
+
+  function handle_open_close(node) {
+    $(node).toggleClass("option_active")
+    $(node).parent().next().slideToggle();
+  }
+
+  window.onload = function () {
+    // 将介绍字体改成16px
+    var nodes = document.getElementById("des").querySelectorAll("span")
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].style.fontSize = 16 + 'px'
+    }
+  }
+</script>
+
+</html>

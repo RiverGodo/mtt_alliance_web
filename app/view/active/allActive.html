@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>活动详情</title>
+    <link rel="stylesheet" href="/css/active/allActive.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ../component/header.html %>
+        <% include ../component/maintab.html %>
+        <% include ../component/search_wind.html %>
+        <div class="active_detial">
+            <div class="bread flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <p>通知公告</p>
+                <span>/</span>
+                <p style="color: #2761CE;">全部通知</p>
+            </div>
+            <div class="news">
+                <div class="news_left">
+                    <div class="news_left_single active">
+                        <div class="block"></div>
+                        <p>全部通知</p>
+                    </div>
+                    <div class="news_left_single">
+                        <div class="block"></div>
+                        <p>直播预告</p>
+                    </div>
+                    <div class="news_left_single">
+                        <div class="block"></div>
+                        <p>在线会议</p>
+                    </div>
+                    <div class="news_left_single">
+                        <div class="block"></div>
+                        <p>直播培训</p>
+                    </div>
+                    <div class="news_left_single">
+                        <div class="block"></div>
+                        <p>专题讲座</p>
+                    </div>
+                </div>
+                <div class="news_main">
+                    <% for (let i = 0; i < activeList.length; i++) { %> 
+                        <div onclick="handleActiveDetial(<%= activeList[i].id %>)" class="newslist_single">
+                            <p class="title"><%= activeList[i].title %></p>
+                            <div class="bottom">
+                                <% if(activeList[i].cover_img){ %> 
+                                     <img src="<%= activeList[i].cover_img %>" alt="">
+                                <% } %> 
+                                <div class="bottom_right">
+                                    <p class="desc"><%= activeList[i].describe %></p>
+                                    <p class="bottom_desc">
+                                    <% if(activeList[i].type == 1){ %> 
+                                        <span class="type">直播预告</span>
+                                    <% }else if(activeList[i].type == 2){  %> 
+                                        <span class="type">专题讲座</span>
+                                    <% }else if(activeList[i].type == 3){ %> 
+                                        <span class="type">直播培训</span>
+                                    <% }else{ %> 
+                                        <span class="type">在线会议</span>
+                                    <% } %> 
+                                    <span class="time"><%= helper.relativeTime(activeList[i].create_time,'YYYY·MM·DD') %></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <% include ../component/footer.html %>
+        <% include ../component/footer_copyright.html %>
+    </div>
+</body>
+<% include ../component/component_js.html %>
+<script>
+    function handleActiveDetial(id) {
+        window.location.href = "/activeDetial?id="+id
+    }
+</script>
+
+</html>

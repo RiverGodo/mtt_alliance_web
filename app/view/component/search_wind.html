@@ -1,0 +1,31 @@
+<div id="searching" style="display: none;" class="searching">
+    <div class="searching_main">
+        <div class="searching_block">
+            <div class="searching_top flex_center">
+                <p class="title">搜索</p>
+                <div onclick="handleSearch()" class="close_wind">
+                    <img class="close1" src="/img/newindex/close.png" alt="">
+                    <img class="close2" src="/img/newindex/close2.png" alt="">
+                </div>
+            </div>
+            <div class="searching_input flex_center">
+                <div class="inputs">
+                    <input id="searchinput" type="text" placeholder="请输入想要搜索的内容">
+                </div>
+                <div onclick="goSearching()" class="searching_btn flex_center">
+                    <img src="/img/searching.png" alt="">
+                    <p>搜索</p>
+                </div>
+            </div>
+            <div class="searching_end flex_center">
+                <p onclick="jumpMyHref('/search?text=卫生人力资源')">卫生人力资源</p>
+                <p onclick="jumpMyHref('/search?text=一带一路')">一带一路</p>
+                <p onclick="jumpMyHref('/search?text=人才培养联盟')">人才培养联盟</p>
+                <p onclick="jumpMyHref('/search?text=医疗卫生')">医疗卫生</p>
+                <p onclick="jumpMyHref('/search?text=职业培训')">职业培训</p>
+                <p onclick="jumpMyHref('/search?text=国际合作和交流')">国际合作和交流</p>
+                <p onclick="jumpMyHref('/search?text=新冠肺炎病毒')">新冠肺炎病毒</p>
+            </div>
+        </div>
+    </div>
+</div>

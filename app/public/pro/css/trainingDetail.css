@@ -1,0 +1,178 @@
+.main_tab {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  z-index: 9;
+}
+.top_back {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  font-size: 14px;
+  color: #2B3E50;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.sub_title {
+  padding: 30px 0;
+  font-size: 18px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: center;
+  line-height: 30px;
+}
+.sub_des {
+  height: 60px;
+  line-height: 60px;
+  border-bottom: 1px solid #D0D8E2;
+}
+.sub_des .flag {
+  margin-top: 5px;
+  margin-left: 5px;
+  float: left;
+}
+.sub_des .title {
+  float: left;
+  margin-left: 20px;
+  font-size: 18px;
+  color: #01070D;
+  letter-spacing: 0;
+}
+.sub_des .arrow {
+  margin-top: 25px;
+  margin-right: 30px;
+  float: right;
+}
+.article {
+  padding-bottom: 30px;
+  border-bottom: 1px solid #F0F3F6;
+}
+.article .article_title {
+  padding: 50px 0;
+  font-size: 22px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: center;
+}
+.article .article_detail {
+  font-size: 16px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: justify;
+  line-height: 34px;
+}
+.curse_item {
+  padding: 30px 30px 15px 30px;
+  margin-bottom: 30px;
+  background: #F0F3F6;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+}
+.curse_item .first_line {
+  display: flow-root;
+  padding-bottom: 30px;
+}
+.curse_item .first_line span {
+  display: inline-block;
+}
+.curse_item .first_line .title {
+  float: left;
+  font-size: 22px;
+  color: #2761CE;
+  letter-spacing: 0;
+}
+.curse_item .first_line .detail {
+  float: right;
+  padding: 5px 10px;
+  margin-left: 10px;
+  background: #FFFFFF;
+  -webkit-border-radius: 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  color: #2761CE;
+  letter-spacing: 0;
+}
+.curse_item .common_line {
+  display: flow-root;
+  margin-bottom: 15px;
+}
+.curse_item .common_line .left,
+.curse_item .common_line .right {
+  float: left;
+}
+.curse_item .common_line .left {
+  width: 80px;
+  font-size: 16px;
+  color: #2B3E50;
+  letter-spacing: 0;
+}
+.curse_item .common_line .right {
+  width: 560px;
+  line-height: 1.2;
+  font-size: 16px;
+  color: #2B3E50;
+  letter-spacing: 0;
+  text-align: justify;
+}
+.product_item_wrapper {
+  padding-top: 10px;
+  border-bottom: 1px solid #F0F3F6;
+}
+.product_item_wrapper .product_item {
+  margin: 20px 0;
+  line-height: 30px;
+}
+.product_item_wrapper .product_item .title {
+  font-size: 18px;
+  color: #01070D;
+  letter-spacing: 0;
+}
+.product_item_wrapper .product_item .des {
+  margin: 20px 0;
+  font-size: 16px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: justify;
+  line-height: 34px;
+}
+.graphic_wrapper .graphic_item {
+  display: flow-root;
+  margin: 40px 0;
+  padding-bottom: 40px;
+  min-height: 200px;
+  width: 100%;
+  border-bottom: 1px solid #F0F3F6;
+}
+.graphic_wrapper .graphic_item .graphic_item_left {
+  float: left;
+  width: 300px;
+  height: 200px;
+}
+.graphic_wrapper .graphic_item .graphic_item_right {
+  position: relative;
+  float: left;
+  margin-left: 20px;
+  width: 380px;
+  min-height: 200px;
+}
+.graphic_wrapper .graphic_item .graphic_item_right .title {
+  font-size: 20px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: justify;
+  padding-bottom: 15px;
+}
+.graphic_wrapper .graphic_item .graphic_item_right .des {
+  padding-bottom: 15px;
+  font-size: 16px;
+  color: #01070D;
+  letter-spacing: 0;
+  text-align: justify;
+  line-height: 25px;
+}
+.graphic_wrapper .graphic_item .graphic_item_right .tese {
+  line-height: 24px;
+  padding: 15px 0;
+  border-top: 1px solid #F0F3F6;
+}

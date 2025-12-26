@@ -1,0 +1,64 @@
+.aboutus {
+  width: 1040px;
+  margin: 0 auto;
+  margin-top: 100px;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  padding-bottom: 50px;
+}
+.aboutus .aboutus_left {
+  width: 220px;
+  min-height: 400px;
+  background: #FFFFFF;
+  -webkit-box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  padding-top: 35px;
+  position: fixed;
+}
+.aboutus .aboutus_left .aboutus_left_single {
+  margin-bottom: 40px;
+  cursor: pointer;
+}
+.aboutus .aboutus_left .aboutus_left_single .aboutus_left_single_block {
+  width: 6px;
+  height: 34px;
+  background: #2761CE;
+}
+.aboutus .aboutus_left .aboutus_left_single .aboutus_left_single_title {
+  font-size: 18px;
+  color: #01070D;
+  letter-spacing: 0;
+  margin-left: 37px;
+}
+.aboutus .aboutus_left .aboutus_left_single .aboutus_left_single_title p:hover {
+  color: #2761CE;
+}
+.aboutus .aboutus_right {
+  width: 800px;
+  background: #FFFFFF;
+  -webkit-box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  margin-left: 240px;
+}
+.aboutus .aboutus_right .aboutus_right_main {
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+.aboutus .aboutus_right .paper_main_title {
+  position: relative;
+  font-size: 22px;
+  color: #01070D;
+  letter-spacing: 0;
+  border-bottom: 1px solid #D0D8E2;
+  padding-bottom: 19.5px;
+}

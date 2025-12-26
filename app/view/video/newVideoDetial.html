@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>视频详情</title>
+    <link rel="stylesheet" href="/css/video/newVideoDetial.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ../component/header.html %>
+        <% include ../component/maintab.html %>
+        <% include ../component/search_wind.html %>
+        <div class="active_detial">
+            <p class="top_href"><span onclick="handleMain()">首页 </span> / <span> 精选视频 </span> / <span
+                    onclick="handleAllVideo()"> 全部视频</span> / <span style="color:#2761C1"> 视频详情</span></p>
+            <div class="active_detial_main">
+                <div class="active_detial_main_top">
+                    <p class="news_title"><%= videoDetials.title %> </p>
+                    <p class="news_desc">
+                        <% if(videoDetials.language_id == 1){ %>
+                        语言:中文
+                        <% }else{ %>
+                        语言:英文
+                        <% } %>
+                        <% if(videoDetials.origin){ %>
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        来源：<%= videoDetials.origin %>
+                        <% } %>
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <%= helper.relativeTime(videoDetials.create_time,'YYYY年MM月DD日') %>
+                    </p>
+                </div>
+                <div class="active_detial_main_video">
+                    <% if(videoDetials.type == 1){ %>
+                    <div class="videos">
+                        <video src="<%= videoDetials.url %>"></video>
+                    </div>
+                    <% }else{ %>
+                    <div onclick="jumpHref('<%= videoDetials.href %>')" class="urls">
+                        <img class="backurl" src="<%= videoDetials.img_url %>" alt="">
+                        <div class="hide_block"></div>
+                        <img class="play" src="/img/video/play.png" alt="">
+                    </div>
+                    <% } %>
+                </div>
+                <div class="active_detial_main_end">
+                    <% if(!videoJsonDetials.describe.hidden){ %>
+                    <div class="detial">
+                        <div class="detial_top">
+                            <p>活动简介</p>
+                        </div>
+                        <div class="detial_desc">
+                            <%- videoJsonDetials.describe.data %>
+                        </div>
+                    </div>
+                    <% } %>
+                    <% if(videoDetials.guest_list.length != 0){ %>
+                    <div class="people">
+                        <div class="people_top">
+                            <p>特约嘉宾</p>
+                        </div>
+                        <% for (let i = 0; i < videoDetials.guest_list.length; i++) { %>
+                        <div class="people_single">
+                            <img class="header_people" src="<%= videoDetials.guest_list[i].head_img %>" alt="">
+                            <div class="people_middle">
+                                <p class="name"><%= videoDetials.guest_list[i].name %></p>
+                                <p class="desc"><%= videoDetials.guest_list[i].short_describe %></p>
+                            </div>
+                            <img class="rightarrow" src="/img/newindex/rightarrow.png" alt="">
+                        </div>
+                        <% } %>
+                    </div>
+                    <% } %>
+                    <% if(!videoJsonDetials.schedule.hidden){ %>
+                    <div class="detial">
+                        <div class="detial_top">
+                            <p>会议日程</p>
+                        </div>
+                        <div class="detial_table">
+                            <table>
+                                <p class="header"><%= helper.relativeTime(videoJsonDetials.schedule.begin_live_time,'YYYY年MM月DD日') %> <%= helper.relativeTime(videoJsonDetials.schedule.begin_live_time,'HH:mm') %>至<%= helper.relativeTime(videoJsonDetials.schedule.end_live_time,'HH:mm') %></p>
+                                <tr>
+                                    <th width="140">时间</th>
+                                    <th style="border-left: 1px solid #ffffff;border-right: 1px solid #ffffff;" width="440">主题</th>
+                                    <th width="140">发言人</th>
+                                </tr>
+                                <% for (let i = 0; i < videoJsonDetials.schedule.data.length; i++) { %>
+                                <tr>
+                                    <td style="text-align: center;">
+                                        <%= videoJsonDetials.schedule.data[i]['时间'].begin %>
+                                        <% if(videoJsonDetials.schedule.data[i]['时间'].begin){ %>-<% } %>
+                                        <%= videoJsonDetials.schedule.data[i]['时间'].end %>
+                                    </td>
+                                    <td
+                                        style="border-left: 1px solid #ffffff;border-right: 1px solid #ffffff;padding-left: 10px;">
+                                        <%= videoJsonDetials.schedule.data[i]['主题'] %></td>
+                                    <td style="text-align: center;"><%= videoJsonDetials.schedule.data[i]['发言人'] %></td>
+                                </tr>
+                                <% } %>
+                            </table>
+                        </div>
+                    </div>
+                    <% } %>
+                    <% if(!videoJsonDetials.guidance.hidden){ %>
+                    <div class="detial">
+                        <div class="detial_top">
+                            <p>指导单位</p>
+                        </div>
+                        <div class="detial_desc">
+                            <%- videoJsonDetials.guidance.data %>
+                        </div>
+                    </div>
+                    <% } %>
+                    <% if(!videoJsonDetials.organizer.hidden){ %>
+                    <div class="detial">
+                        <div class="detial_top">
+                            <p>主办单位</p>
+                        </div>
+                        <div class="detial_desc">
+                            <%- videoJsonDetials.organizer.data %>
+                        </div>
+                    </div>
+                    <% } %>
+                    <% if(!videoJsonDetials.support.hidden){ %>
+                    <div class="detial">
+                        <div class="detial_top">
+                            <p>公益支持</p>
+                        </div>
+                        <div class="detial_desc">
+                            <%- videoJsonDetials.support.data %>
+                        </div>
+                    </div>
+                    <% } %>
+                    <% if(!videoJsonDetials.undertake.hidden){ %>
+                    <div class="detial">
+                        <div class="detial_top">
+                            <p>承办单位</p>
+                        </div>
+                        <div class="detial_desc">
+                            <%- videoJsonDetials.undertake.data %>
+                        </div>
+                    </div>
+                    <% } %>
+                    <% if(!videoJsonDetials.live_platform.hidden){ %>
+                    <div class="detial">
+                        <div class="detial_top">
+                            <p>直播平台</p>
+                        </div>
+                        <div class="detial_desc">
+                            <%- videoJsonDetials.live_platform.data %>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+
+            </div>
+        </div>
+        <% include ../component/footer_copyright.html %>
+    </div>
+</body>
+<% include ../component/component_js.html %>
+<script>
+    function handleHome() {
+        window.location.href = "/home"
+    }
+
+    function handleAllVideo() {
+        window.location.href = "/videoList"
+    }
+</script>
+
+</html>

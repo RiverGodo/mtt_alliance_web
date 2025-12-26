@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>政策详情</title>
+    <link rel="stylesheet" href="/css/policyDetial.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="active_detial">
+            <p class="top_href"><span onclick="handleMain()">首页 </span> / <span > 资料中心 </span> / <span onclick="jumpMyHref('/relevantPolicy')">相关政策</span> / <span id="bluename" style="color:#2761C1">政策详情</span></p>
+            <div id="datatype1" class="active_detials">
+                <div class="active_top">
+                    <p class="title"><%= policyDetail.title %></p>
+                    <p class="desc"><span><%= helper.relativeTime(policyDetail.create_time,'YYYY年MM月DD日') %></span><span>资料来源：<%= policyDetail.origin %></span></p>
+                </div>
+                <div class="text_desc">
+                    <img src="/img/newDataCenter/pdf.png" alt="">
+                    <a target="_blank" href="<%= policyDetail.file_url %>"><%= policyDetail.file_name %></a>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    
+
+</script>
+</html>

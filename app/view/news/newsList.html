@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>新闻列表</title>
+    <link rel="stylesheet" href="/css/news/newsList.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #f1f3f5;">
+        <% include ../component/header.html %>
+        <% include ../component/maintab.html %>
+        <% include ../component/search_wind.html %>
+        <div class="active_detial">
+            <div class="video_top flex_center">
+                <p class="type">新闻分类：</p>
+                <div class="video_top_single select">
+                    <p>全部</p>
+                </div>
+                <div class="video_top_single">
+                    <p>媒体新闻</p>
+                </div>
+                <div class="video_top_single">
+                    <p>活动新闻</p>
+                </div>
+            </div>
+            <div class="news_main">
+                <div class="news_main_title">
+                    <p>全部新闻</p>
+                </div>
+                <% for (let i = 0; i < newsList.length; i++) { %> 
+                    <div onclick="handleNewsDetial(<%= newsList[i].id %>)" class="news_main_single flex_center">
+                        <img src="<%= newsList[i].cover_img %>" alt="">
+                        <div class="middle">
+                            <p class="title"><span class="new_type types1">媒体</span> <%= newsList[i].title %> </p>
+                            <p class="desc"><%= newsList[i].describe %> </p>
+                        </div>
+                        <p class="time"><%= newsList[i].create_time %></p>
+                    </div>
+                <% } %>
+                
+                <!-- <div onclick="handleNewsDetial()" class="news_main_single flex_center">
+                    <div class="middle">
+                        <p class="title"><span class="new_type types2">活动</span> 全球超200家机构加入“一带一路”医学人才培养联盟</p>
+                        <p class="desc">中新社成都12月6日电 (王鹏)2019“一带一路”国际卫生合作与人才培养论坛6日在成都开幕，中国国家卫生健康委员会(下称“国家卫健委”)人才交流服务中心主任张俊华在论坛上披露，截至目前，全球已有超200家机构加入“一带一路”医学人才培养联盟。此次论坛由国家卫健委人才交流服务中心、四川大学华西医院联合主办，以“共谋丝路国际卫生合作，促进医学人才国际交流”为主题，来自中国国内各地卫生行政主管部门、医疗机构、医学院校…</p>
+                    </div>
+                    <p class="time">1天前</p>
+                </div>
+                <div onclick="handleNewsDetial()" class="news_main_single flex_center">
+                    <div class="middle">
+                        <p class="title"><span class="new_type types1">媒体</span> 中国新冠肺炎疫情防控经验国际分享交流会召开</p>
+                        <p class="desc">新华社北京3月19日电（记者王卓伦）中国新冠肺炎疫情防控经验国际分享交流会北京时间19日晚以网络直播形式面向全球播出，奋战在抗疫一线的中国医疗专家与外国同行通过视频连线的方式展开深入探讨。当前新冠肺炎疫情在中国已得到有效控制，而在境外多国多点暴发、迅速蔓延。会议旨在向国际社会介绍中方在应对疫情过程…</p>
+                    </div>
+                    <p class="time">2020-03-20</p>
+                </div>
+                <div onclick="handleNewsDetial()" class="news_main_single flex_center">
+                    <div class="middle">
+                        <p class="title"><span class="new_type types1">媒体</span> 习近平在二十国集团领导人应对新冠肺炎特别峰会上发表重要讲话</p>
+                        <p class="desc">国家主席习近平26日晚在北京出席二十国集团领导人应对新冠肺炎特别峰会。习近平强调，新冠肺炎疫情正在全球蔓延，国际社会最需要的是坚定信心、齐心协力、团结应对，全面加强国际合作，凝聚起战胜疫情强大合力，携手赢得这场人类同重大传染性疾病的斗争。国家主席习近平26日晚在北京出席二十国集团领导人应对新冠肺…</p>
+                    </div>
+                    <p class="time">2020-03-20</p>
+                </div>
+                <div onclick="handleNewsDetial()" class="news_main_single flex_center">
+                    <img src="/img/news/block2.png" alt="">
+                    <div class="middle">
+                        <p class="title"><span class="new_type types2">活动</span> 海外学子视频连线抗疫专题交流会举办</p>
+                        <p class="desc">我国经过两个多月的艰苦卓绝的新冠肺炎疫情防控全民战争、总体战和阻击战，取得阶段性成果，但全球其他国家的疫情在持续蔓延、快速传播。在此严峻的形势下，留学生作为一个特殊的群体，身处异国他乡，他们的生命安全和身体健康令人十分牵…</p>
+                    </div>
+                    <p class="time">2020-03-20</p>
+                </div>
+                <div onclick="handleNewsDetial()" class="news_main_single flex_center">
+                    <div class="middle">
+                        <p class="title"><span class="new_type types1">媒体</span> 新冠肺炎疫情防控海外华人华侨互联网咨询平台启动</p>
+                        <p class="desc">4月7日，国家卫生健康委正式对外推荐“新冠肺炎疫情防控海外华人华侨互联网咨询服务平台”（以下简称“咨询平台”）。据了解，该咨询平台以政府引导为主，鼓励符合相关要求的医疗卫生机构、互联网医疗健康平台企业以及行业组织等多方力量，共同开展新冠肺炎疫情防控互联网健康咨询服务相关工作。据国家卫生健康委规划发展…</p>
+                    </div>
+                    <p class="time">2020-03-20</p>
+                </div> -->
+            </div>
+        </div>
+        <% include ../component/footer.html %>
+        <% include ../component/footer_copyright.html %>
+    </div>
+</body>
+<% include ../component/component_js.html %>
+<script>
+    function handleHome() {
+        window.location.href = "/home"
+    }
+    function  handleAllActive() {
+        window.location.href = "/allActive"
+    }
+    function handleVideoDetial() {
+        window.location.href = "/videoDetial"
+    }
+    function handleNewsDetial(id) {
+        window.location.href = "/newsDetial?id="+id
+    }
+</script>
+
+</html>

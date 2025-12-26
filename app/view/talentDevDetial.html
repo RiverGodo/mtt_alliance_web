@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>国际培训详情</title>
+    <link rel="stylesheet" href="/css/talentDevDetial.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="itemdetial">
+            <div class="datacenter_top flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <p onclick="handleTanlent()">国际培训</p>
+                <span>/</span>
+                <p id="pageinner">培训详情</p>
+            </div>
+            <div class="talentdetial">
+                <p class="maintitle"><%=data.first_title%></p>
+                <div class="top_desc">
+                    <% data.des.forEach(function(item){%>
+                    <p><%=item%></p>
+                    <% }) %>
+                </div>
+                <div class="course">
+                    <% if(data.course.length > 0){%>
+                    <p class="middle_title">培训课程</p>
+                    <% }%>
+                    <% data.course.forEach(function(item){%>
+                    <div class="course_single">
+                        <div class="course_single_tops flex_center">
+                            <p class="course_single_tops_left"><%=item.course_title%></p>
+                            <div class="course_single_tops_right flex_center">
+                                <% item.course_flag.forEach(function(flag){%>
+                                <div class="single_blocks">
+                                    <p><%=flag%></p>
+                                </div>
+                                <% }) %>
+                            </div>
+                        </div>
+                        <div class="course_single_ends">
+                            <p><span>培训内容：</span><%=item.course_content%></p>
+                            <p><span>培训形式：</span><%=item.course_form%></p>
+                            <p><span>适合人群：</span><%=item.course_fit%></p>
+                        </div>
+                    </div>
+                    <% }) %>
+                    <% data.project.forEach(function(item){%>
+                    <div class="couse_type">
+                        <p class="title"><%=item.title%></p>
+                        <% item.des.forEach(function(des_item){%>
+                        <p class="desc">
+                            <%=des_item%>
+                        </p>
+                        <% }) %>
+                    </div>
+                    <% }) %>
+                </div>
+                <div class="talent_end">
+                    <% data.graphic.forEach(function(item){%>
+                    <div class="talent_end_single">
+                        <img class="talent_img" src="<%=item.img_path%>" alt="">
+                        <div class="talent_end_single_right">
+                            <p class="title"><%=item.cn_name%></p>
+                            <% item.des.forEach(function(des_item){%>
+                            <p class="desc">
+                                <%=des_item%>
+                            </p>
+                            <% }) %>
+                            <div class="talent_end_single_right_bottom">
+                                <% item.features.forEach(function(features_item){%>
+                                <p><img src="/img/talentDevDetial/finger.png"
+                                        alt="">特色专业：<%=features_item%></p>
+                                <% }) %>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function handleTanlent() {
+        window.location.href = "/talentDev"
+    }
+</script>
+
+</html>

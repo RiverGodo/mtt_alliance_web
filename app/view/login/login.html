@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>登录/注册</title>
+    <link rel="stylesheet" href="/css/login/login.css">
+</head>
+<body style="min-width: 1200px;background:rgba(240,243,246,1);">
+    <div class="login_header">
+        <div class="login_header_main">
+            <div class="login_header_left">
+                <img onclick="handleMain()" src="/img/header/logo.png" alt="">
+                <div class="login_header_left_line"></div>
+                <p>账号注册</p>
+            </div>
+            <div class="login_header_right">
+                <p class="select">中文</p>
+                <div class="line"></div>
+                <p>English</p>
+                <div class="line"></div>
+                <p>Français</p>
+            </div>
+        </div>
+    </div>
+    <!-- 邮箱注册 -->
+    <div style="display: none;" class="login_main">
+        <div class="login_main_block">
+            <div class="login_main_block_top">
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/1.png" alt="">
+                    <p>填写账号</p>
+                </div>
+                <div class="line">
+                    <div class="line_block"></div>
+                </div>
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/2.png" alt="">
+                    <img class="default_img" src="/img/login/a2.png" alt="">
+                    <p>完善信息</p>
+                    <p class="default">完善信息</p>
+                </div>
+                <div class="line">
+                    <div class="line_block"></div>
+                </div>
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/3.png" alt="">
+                    <img class="default_img" src="/img/login/a3.png" alt="">
+                    <p>注册成功</p>
+                    <p class="default">注册成功</p>
+                </div>
+            </div>
+            <div class="login_main_block_middle">
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/email.png" alt="">
+                        <img class="default" src="/img/login/email2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请输入邮箱账号" type="text">
+                </div>
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/code.png" alt="">
+                        <img class="default" src="/img/login/code2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请输入6位验证码" type="text">
+                    <div class="number_block">
+                        <p>发送验证码</p>
+                    </div>
+                </div>
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/password.png" alt="">
+                        <img class="default" src="/img/login/password2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请输入登录密码（6位以上）" type="text">
+                </div>
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/password.png" alt="">
+                        <img class="default" src="/img/login/password2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请再次输入密码" type="text">
+                </div>
+            </div>
+            <div class="login_select">
+                <div class="cycle"></div>
+                <p>我已阅读并接受<span>用户协议</span>和<span>隐私政策</span></p>
+            </div>
+            <div class="login_btn">
+                <p>下一步</p>
+            </div>
+        </div>
+    </div>
+    <!-- 手机注册 -->
+    <div class="login_main">
+        <div class="login_main_block">
+            <div class="login_main_block_top">
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/1.png" alt="">
+                    <p>填写账号</p>
+                </div>
+                <div class="line">
+                    <div class="line_block"></div>
+                </div>
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/2.png" alt="">
+                    <img class="default_img" src="/img/login/a2.png" alt="">
+                    <p>完善信息</p>
+                    <p class="default">完善信息</p>
+                </div>
+                <div class="line">
+                    <div class="line_block"></div>
+                </div>
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/3.png" alt="">
+                    <img class="default_img" src="/img/login/a3.png" alt="">
+                    <p>注册成功</p>
+                    <p class="default">注册成功</p>
+                </div>
+            </div>
+            <div class="login_main_block_middle">
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/phone.png" alt="">
+                        <img class="default" src="/img/login/phone2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <div class="select">
+                        <p>+86</p>
+                        <img src="/img/login/select.png" alt="">
+                    </div>
+                    <input placeholder="请输入手机号码" type="text">
+                    <div style="display: none;" class="slect_block">
+                        <p><span>+86</span><span>中国大陆</span></p>
+                        <p class="slected"><span>+852</span><span>中国香港</span></p>
+                        <p><span>+853</span><span>中国澳门</span></p>
+                        <p><span>+886</span><span>中国台湾</span></p>
+                        <p><span>+81</span><span>日本</span></p>
+                        <p><span>+33</span><span>法国</span></p>
+                        <p><span>+39</span><span>意大利</span></p>
+                        <p><span>+43</span><span>奥地利</span></p>
+                        <p><span>+44</span><span>英国</span></p>
+                        <p><span>+46</span><span>瑞典</span></p>
+                        <p><span>+65</span><span>新加坡</span></p>
+                    </div>
+                </div>
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/code.png" alt="">
+                        <img class="default" src="/img/login/code2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请输入6位验证码" type="text">
+                    <div class="number_block">
+                        <p>发送验证码</p>
+                    </div>
+                </div>
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/password.png" alt="">
+                        <img class="default" src="/img/login/password2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请输入登录密码（6位以上）" type="text">
+                </div>
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/password.png" alt="">
+                        <img class="default" src="/img/login/password2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请再次输入密码" type="text">
+                </div>
+            </div>
+            <div class="login_select">
+                <div class="cycle"></div>
+                <p>我已阅读并接受<span>用户协议</span>和<span>隐私政策</span></p>
+            </div>
+            <div class="login_btn">
+                <p>下一步</p>
+            </div>
+        </div>
+    </div>
+    <!-- 忘记密码 -->
+    <div style="display: none;" class="login_main">
+        <div class="login_main_block">
+            <div class="login_main_block_top">
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/1.png" alt="">
+                    <p>确认账号</p>
+                </div>
+                <div class="line">
+                    <div class="line_block"></div>
+                </div>
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/2.png" alt="">
+                    <img class="default_img" src="/img/login/a2.png" alt="">
+                    <p>安全验证</p>
+                    <p class="default">安全验证</p>
+                </div>
+                <div class="line">
+                    <div class="line_block"></div>
+                </div>
+                <div class="login_main_block_top_single">
+                    <img src="/img/login/3.png" alt="">
+                    <img class="default_img" src="/img/login/a3.png" alt="">
+                    <p>重置密码</p>
+                    <p class="default">重置密码</p>
+                </div>
+            </div>
+            <div class="login_main_block_middle">
+                <div class="login_main_block_middle_single">
+                    <div class="single_block">
+                        <img src="/img/login/phone.png" alt="">
+                        <img class="default" src="/img/login/phone2.png" alt="">
+                    </div>
+                    <div class="line"></div>
+                    <input placeholder="请输入注册使用的邮箱或手机号" type="text">
+                </div>
+            </div>
+            <div class="login_btn">
+                <p>下一步</p>
+            </div>
+        </div>
+    </div>
+    <div class="login_end">
+        <p>@ 2020“一带一路”医学人才培养联盟 北京卫健人力资源有限公司 版权所有 京ICP备19059875号</p>
+    </div>
+</body>
+<script>
+    function handleMain() {
+        window.location.href = "/home"
+    }
+</script>
+</html>

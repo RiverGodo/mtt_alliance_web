@@ -1,0 +1,538 @@
+.aboutus{
+    width: 1050px;
+    margin: 0 auto;
+    // margin-top: 100px;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 0px;
+    position: relative;
+    .aboutus_left{
+        background:rgba(240,243,246,1);
+        border-radius:4px;
+        width:200px;
+        height:500px;
+        position: fixed;
+        top: 220px;
+        padding-top: 40px;
+        .aboutus_left_single{
+            height: 50px;
+            width: 200px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            p{
+                
+                font-size:16px;
+                color:rgba(1,7,13,1);
+                margin-left: 30px;
+            }
+            .aboutus_left_single_block{
+                width: 5px;
+                height: 50px;
+                background:rgba(240,243,246,1);
+            }
+        }
+        .aboutus_left_single:hover{
+            width: 190px;
+            margin: 0 auto;
+            margin-bottom: 12px;
+            background: #FFFFFF;
+            p{
+                color: #2761CE;
+            }
+            .aboutus_left_single_block{
+                display: none;
+            }
+        }
+        .selected{
+            background: #FFFFFF;
+            p{
+                color: #2761CE;
+            }
+            .aboutus_left_single_block{
+                background:rgba(39,97,206,1);
+            }
+        }
+        .selected:hover{
+            width:202px;
+            .aboutus_left_single_block{
+                display: block;
+                
+                background:rgba(39,97,206,1);
+            }
+        }
+    }
+    .aboutus_right{
+        width: 800px;
+        background: #FFFFFF;
+        // box-shadow: 0 2px 5px 0 rgba(80,98,115,0.10);
+        box-shadow: none;
+        margin-left: 250px;
+        .aboutus_right_main{
+            // margin-left: 50px;
+            // margin-right: 50px;
+            // margin-top: 50px;
+            margin-bottom: 100px;
+            .paper_main_title{
+                // font-family: PingFangSC-Medium;
+                font-size: 20px;
+                color: #01070D;
+                letter-spacing: 0;
+                border-bottom: 1px solid #E5EBF0;
+                padding-bottom: 20px;
+            }
+            .paper_main{
+                
+                video{
+                    width: 100%;
+                    height: 510px;
+                    display: block;
+                    margin: 0 auto;
+                    margin-top: 40px;
+                    margin-bottom: 100px;
+                }
+                .paper_img{
+                    width: 700px;
+                    height: 200px;
+                    margin-top: 30.5px;
+                    margin-bottom: 30px;
+                }
+                .paper_desc{
+                    .desc_top{
+                        // font-family: PingFangSC-Regular;
+                        font-size: 16px;
+                        color: #01070D;
+                        letter-spacing: 0;
+                        text-align: justify;
+                        line-height: 34px;
+                    }
+                    .desc_end{
+                        // font-family: PingFangSC-Regular;
+                        font-size: 16px;
+                        color: #01070D;
+                        letter-spacing: 0;
+                        text-align: justify;
+                        line-height: 34px;
+                        margin-top: 20px;
+                        margin-bottom: 50px;
+                    }
+                }
+            }
+            .fivetype{
+                margin-top: 50px;
+                .fivetype_title{
+                    // font-family: PingFangSC-Medium;
+                    // width: 126px;
+                    margin: 0 auto;
+                    margin-bottom: 50px;
+                    p{
+                        font-size: 20px;
+                        color: #01070D;
+                        letter-spacing: 0;
+                        text-align: justify;
+                        line-height: 30px;
+                        margin-bottom: 10px;
+                        text-align: center;
+                        line-height: 48px;
+                        margin-left: 15px;
+                    }
+                    .fivetype_block{
+                        width: 50px;
+                        height: 6px;
+                        background: #2761CE;
+                        border-radius: 3.5px;
+                        border-radius: 3.5px;
+                        margin: 0 auto;
+                    }
+                }
+                .fivetype_main{
+                    .fivetype_single{
+                        align-items: flex-start;
+                        justify-content: space-between;
+                        margin-bottom: 50px;
+                        .fivetype_single_title{
+                            // font-family: PingFangSC-Medium;
+                            font-size: 18px;
+                            color: #2761CE;
+                            letter-spacing: 0;
+                            text-align: justify;
+                            line-height: 30px;
+                            margin-bottom: 20px;
+                        }
+                        .fivetype_single_desc{
+                            width: 384px;
+                            // font-family: PingFangSC-Regular;
+                            font-size: 16px;
+                            color: #01070D;
+                            letter-spacing: 0;
+                            text-align: justify;
+                            line-height: 34px;
+                            text-indent: 33px;
+                        }
+                        .img_block{
+                            width: 384px;
+                            height: 232px;
+                            margin-top: 60px;
+                            overflow: hidden;
+                            .imgtype{
+                                width: 384px;
+                                height: 232px;
+                                transition: all 0.4s;
+                            }
+                        }
+                        .img_block:hover{
+                            .imgtype{
+                                transform: scale(1.4);
+                            }
+                        }
+                    }
+                }
+            }
+            .union{
+                .paper_main_title{
+                    // font-family: PingFangSC-Medium;
+                    font-size: 20px;
+                    color: #01070D;
+                    letter-spacing: 0;
+                    border-bottom: 1px solid #D0D8E2;
+                    padding-bottom: 20px;
+                    margin-top: 100px;
+                }
+                .union_img{
+                    cursor: pointer;
+                    width: 100%;
+                    
+                }
+                .canvas_img{
+                    width: 683px;
+                    height: 488px;
+                    margin: 0 auto;
+                    margin-top: 50px;
+                    position: relative;
+                    #canvas{
+                        position: absolute;
+                        width: 683px;
+                        height: 488px;
+                        // border: 1px solid #01070D;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        margin: auto;
+                        cursor: pointer;
+                        z-index: 3;
+                    }
+                    #canblock1{
+                        top: -30px;
+                    }
+                    #canblock2{
+                        top: 110px;
+                        left: 280px;
+                    }
+                    #canblock3{
+                        top: 140px;
+                        left: -130px;
+                    }
+                    #canblock4{
+                        top: 180px;
+                    }
+                    .desc_block{
+                        width: 370px;
+                        // height: 287px;
+                        background: rgba(1,7,13,0.80);
+                        border-radius: 10px;
+                        position: absolute;
+                        z-index: 2;
+                        display: none;
+                        padding-bottom: 30px;
+                        .canvas_title{
+                            font-size: 18px;
+                            color: #FFFFFF;
+                            // letter-spacing: 0;
+                            text-align: center;
+                            padding-top: 30px;
+                            margin-bottom: 20px;
+                        }
+                        .canvas_single{
+                            display: flex;
+                            align-items: flex-start;
+                            margin-bottom: 7px;
+                            margin-left: 30px;
+                            margin-right: 30px;
+                            .cycle{
+                                width: 6px;
+                                height: 6px;
+                                border-radius: 50%;
+                                background: #FFFFFF;
+                                margin-right: 10px;
+                                margin-top: 6px;
+                                min-width: 6px;
+                                min-height: 6px;
+                            }
+                            p{
+                                font-size: 14px;
+                                color: #FFFFFF;
+                                line-height: 20px;
+                                // letter-spacing: 0;
+                            }
+                        }
+                    }
+                }
+            }
+            .rule{
+                margin-top: 80px;
+                .download{
+                    img{
+                        width: 80px;
+                        // height: 80px;
+                        margin: 0 auto;
+                        display: block;
+                        margin-top: 50px;
+                        margin-bottom: 30px;
+                        cursor: pointer;
+                    }
+                    .papericon{
+                        width: 24px;
+                        margin-left: 20px;
+                        margin-right: 10px;
+                    }
+                    .download_title{
+                        // font-family: PingFangSC-Regular;
+                        font-size: 16px;
+                        color: #01070D;
+                        letter-spacing: 0;
+                        // overflow:hidden;
+                        text-overflow:ellipsis;
+                        white-space:nowrap;
+                        width: 242px;
+                        text-decoration: none;
+                        text-align: center;
+                        margin: 0 auto;
+                        display: block;
+                    }
+                    .download_size{
+                        // font-family: PingFangSC-Regular;
+                        font-size: 12px;
+                        color: #6F859C;
+                        letter-spacing: 0;
+                        margin-left: 20px;
+                        margin-right: 20px;
+                    }
+                    .downicon{
+                        width: 15px;
+                        margin-right: 20px;
+                        cursor: pointer;
+                    }
+                }
+            }
+            .tellus{
+                margin-bottom: 63px;
+                .paper_main_title{
+                    // font-family: PingFangSC-Medium;
+                    font-size: 22px;
+                    color: #01070D;
+                    letter-spacing: 0;
+                    border-bottom: 1px solid #D0D8E2;
+                    padding-bottom: 19.5px;
+                    margin-top: 80px;
+                }
+                .tellus_main{
+                    margin-top: 50px;
+                    .tellus_main_left{
+                        width: 140px;
+                        margin-right: 30px;
+                    }
+                    .tellus_main_right_top{
+                        border-bottom: 1px solid #E5EBF0;
+                        // padding-bottom: 20px;
+                        .tellus_main_right_top_title{
+                            p{
+                                // font-family: PingFangSC-Medium;
+                                font-size: 18px;
+                                color: #01070D;
+                                letter-spacing: 0;
+                                margin-bottom: 10px;
+                            }
+                            .block{
+                                width: 34px;
+                                height: 4px;
+                                background: #2761CE;
+                                border-radius: 50px;
+                                border-radius: 3.5px;
+                            }
+                        }
+                        .tellus_main_right_top_desc{
+                            // margin-top: 20px;
+                            p{
+                                // font-family: PingFangSC-Regular;
+                                font-size: 16px;
+                                color: #01070D;
+                                letter-spacing: 0;
+                                margin-bottom: 15px;    
+                            }
+                        }
+                    }
+                    .tellus_main_right_end{
+                        margin-top: 20px;
+                        .tellus_main_right_top_title{
+                            p{
+                                // font-family: PingFangSC-Medium;
+                                font-size: 18px;
+                                color: #01070D;
+                                letter-spacing: 0;
+                                margin-bottom: 10px;
+                            }
+                            .block{
+                                width: 34px;
+                                height: 4px;
+                                background: #2761CE;
+                                border-radius: 50px;
+                                border-radius: 3.5px;
+                            }
+                        }
+                        .desc{
+                            // font-family: PingFangSC-Regular;
+                            font-size: 16px;
+                            color: #01070D;
+                            letter-spacing: 0;
+                            margin-top: 20px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.main_tab{
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 9;
+}
+.brownblocks{
+    height: 50px;
+    width: 100%;
+    position: absolute;
+    background: #f1f3f5;
+    z-index: 3;
+    bottom: 0;
+}
+
+#canvas{
+    display: block;
+    margin: 0 auto;
+}
+
+.bread{
+    display: flex;
+    align-items: center;
+    width: 1200px;
+    margin: 0 auto;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    p{
+        font-size:14px;
+        color:rgba(1,7,13,1);
+        line-height:20px;
+        cursor: pointer;
+    }
+    span{
+        font-size:14px;
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+}
+
+.people_main{
+    margin-bottom: 100px;
+    .people_middle{
+       text-align: center;
+       margin-top: 50px;
+       margin-bottom: 50px;
+       .main_title{
+        color:rgba(1,7,13,1);
+        line-height:72px;
+        margin-bottom: 27px;
+       }
+       
+       .main_desc{
+        font-size:18px;
+        color:rgba(1,7,13,1);
+        line-height:25px;
+       }
+
+    }
+    .talk_main{
+        .talk_main_middle{
+            .talk_main_top{
+                display: flex;
+                align-items: flex-end;
+                margin-bottom: 20px;
+                img{
+                    width: 50px;
+                    margin-right: 20px;
+                }
+                p{
+                    font-size:16px;
+                    color:rgba(1,7,13,1);
+                    line-height:22px;
+                }
+            }
+            .peopledesc{
+                font-size:16px;
+                color:rgba(1,7,13,1);
+                line-height:32px;
+                margin-bottom: 20px;
+                text-indent: 33px;
+            }
+            .float_img{
+                width: 230px;
+                height: 324px;
+                float: right;
+                margin-left: 20px;
+                overflow: hidden;
+            }
+            .MrZhao{
+                width: 230px;
+                height: 324px;
+                transition: all 0.4s;
+            }
+            .float_img:hover{
+              .MrZhao{
+                transform: scale(1.4);
+              }
+            }
+        }
+    }
+}
+
+.introduce{
+    .introduce_main{
+        margin-top: 40px;
+    }
+    .introduce_desc{
+        font-size:16px;
+        color:rgba(1,7,13,1);
+        line-height:32px;
+        margin-bottom: 20px;
+        text-indent: 33px;
+    }
+}
+
+.fivetype_single_icon{
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    img{
+        width: 35px;
+        margin-right: 10px;
+    }
+    .fivetype_single_icon_back{
+        p{
+            font-size:20px;
+            color:rgba(39,97,206,1);
+            line-height:28px;
+            text-align: center;
+        }
+    }
+}

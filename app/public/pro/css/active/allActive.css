@@ -1,0 +1,289 @@
+.active_detial {
+  width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  margin-top: 30px;
+}
+.active_detial .bread {
+  font-size: 14px;
+  color: #1E252C;
+  cursor: pointer;
+}
+.active_detial .bread span {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+.active_detial .news {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  width: 1050px;
+  margin: 0 auto;
+  margin-top: 30px;
+}
+.active_detial .news .news_left {
+  width: 200px;
+  height: 500px;
+  background: #F0F3F6;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  margin-right: 50px;
+  padding-top: 20px;
+}
+.active_detial .news .news_left .news_left_single {
+  height: 40px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  border-right: 1px solid #F0F3F6;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.active_detial .news .news_left .news_left_single p {
+  font-size: 16px;
+  color: #1E252C;
+  text-align: center;
+  margin: 0 auto;
+}
+.active_detial .news .news_left .news_left_single .block {
+  width: 5px;
+  height: 40px;
+  background: #F0F3F6;
+}
+.active_detial .news .news_left .active {
+  background: #FFFFFF;
+}
+.active_detial .news .news_left .active p {
+  font-size: 16px;
+  color: #2761CE;
+  text-align: center;
+}
+.active_detial .news .news_left .active .block {
+  background: #2761CE;
+}
+.active_detial .top_href {
+  font-size: 14px;
+  color: #506273;
+  letter-spacing: 0;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.active_detial .active_detial_main {
+  width: 1040px;
+  background: #FFFFFF;
+  -webkit-box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  margin-bottom: 72px;
+}
+.active_detial .video_top {
+  width: 1200px;
+  height: 81px;
+  background: #FFFFFF;
+  -webkit-box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  box-shadow: 0 2px 5px 0 rgba(80, 98, 115, 0.1);
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.active_detial .video_top .type {
+  font-size: 18px;
+  color: #6F859C;
+  letter-spacing: 0;
+  margin-left: 60px;
+  margin-right: 20px;
+}
+.active_detial .video_top .video_top_single {
+  width: 100px;
+  height: 45px;
+  margin-right: 20px;
+  cursor: pointer;
+}
+.active_detial .video_top .video_top_single p {
+  font-size: 18px;
+  color: #01070D;
+  letter-spacing: 0;
+  line-height: 45px;
+  text-align: center;
+}
+.active_detial .video_top .select {
+  background: rgba(39, 97, 206, 0.1);
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+}
+.active_detial .video_top .select p {
+  font-size: 18px;
+  color: #2761CE;
+  letter-spacing: 0;
+}
+.active_detial .news_main {
+  width: 800px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  background: #FFFFFF;
+}
+.main_tab {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  z-index: 9;
+}
+.news_main .news_main_title {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #D0D8E2;
+  width: 1040px;
+  margin: 0 auto;
+  margin-top: 40px;
+}
+.news_main .news_main_title p {
+  font-size: 22px;
+  color: #01070D;
+  letter-spacing: 0;
+}
+.news_main .news_main_single {
+  width: 1040px;
+  margin: 0 auto;
+  border-bottom: 1px solid #F0F3F6;
+  padding-bottom: 30px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.news_main .news_main_single img {
+  width: 180px;
+  min-width: 180px;
+  margin-right: 17px;
+}
+.news_main .news_main_single .middle .title {
+  font-size: 18px;
+  color: #01070D;
+  letter-spacing: 0;
+  margin-bottom: 23px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.news_main .news_main_single .middle .desc {
+  font-size: 16px;
+  color: #6F859C;
+  letter-spacing: 0;
+  text-align: justify;
+  line-height: 25px;
+}
+.news_main .news_main_single .time {
+  min-width: 100px;
+  margin-left: 140px;
+  font-size: 16px;
+  color: #6F859C;
+  letter-spacing: 0;
+  text-align: right;
+}
+.new_type {
+  width: 44px;
+  height: 22px;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+  margin-right: 10px;
+  display: block;
+  text-align: center;
+  line-height: 22px;
+}
+.types1 {
+  background: #2761CE;
+}
+.types2 {
+  background: #DC542D;
+}
+.newslist_single {
+  border-bottom: 1px solid #E5EBF0;
+  padding-bottom: 30px;
+  width: 800px;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+.newslist_single .title {
+  font-size: 20px;
+  color: #01070d;
+  line-height: 28px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.newslist_single .bottom {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.newslist_single .bottom img {
+  width: 154px;
+  height: 104px;
+  margin-right: 20px;
+  min-width: 154px;
+  min-height: 104px;
+}
+.newslist_single .bottom .bottom_right .desc {
+  font-size: 14px;
+  color: #01070d;
+  line-height: 24px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.newslist_single .bottom .bottom_right .bottom_desc {
+  font-size: 14px;
+  color: #6f859c;
+  line-height: 20px;
+  font-family: ArialMT;
+}
+.newslist_single .bottom .bottom_right .bottom_desc .time {
+  margin-left: 23px;
+}

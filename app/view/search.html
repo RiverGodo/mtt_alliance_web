@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>搜索详情</title>
+    <link rel="stylesheet" href="/css/search.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #f1f3f5;">
+        <% include ./component/header.html %>
+        <div class="serch_single">
+            <div class="serch_single_top">
+                <div class="searching_input flex_center">
+                    <div class="inputs">
+                        <input id="searchinput" type="text" placeholder="请输入想要搜索的内容">
+                    </div>
+                    <div onclick="goSearching()" class="searching_btn flex_center">
+                        <img src="/img/searching.png" alt="">
+                        <p>搜索</p>
+                    </div>
+                </div>
+                <div class="searching_end flex_center">
+                    <p onclick="jumpMyHref('/search?text=卫生人力资源')">卫生人力资源</p>
+                    <p onclick="jumpMyHref('/search?text=一带一路')">一带一路</p>
+                    <p onclick="jumpMyHref('/search?text=人才培养联盟')">人才培养联盟</p>
+                    <p onclick="jumpMyHref('/search?text=医疗卫生')">医疗卫生</p>
+                    <p onclick="jumpMyHref('/search?text=职业培训')">职业培训</p>
+                    <p onclick="jumpMyHref('/search?text=国际合作和交流')">国际合作和交流</p>
+                    <p onclick="jumpMyHref('/search?text=新冠肺炎病毒')">新冠肺炎病毒</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="search_main">
+            <div class="search_main_tab flex_center">
+                <div onclick="changeType(0)" id="type0" class="search_main_tab_single">
+                    <p>全部</p>
+                    <div class="blueblock">
+
+                    </div>
+                </div>
+                <div onclick="changeType(2)" id="type2" class="search_main_tab_single">
+                    <p>新闻</p>
+                    <div class="blueblock">
+
+                    </div>
+                </div>
+                <div onclick="changeType(3)" id="type3" class="search_main_tab_single">
+                    <p>视频</p>
+                    <div class="blueblock">
+
+                    </div>
+                </div>
+                <div onclick="changeType(4)" id="type4" class="search_main_tab_single">
+                    <p>资料</p>
+                    <div class="blueblock">
+
+                    </div>
+                </div>
+            </div>
+            <% if(searchList.length){ %>
+                <% for (let i = 0; i < searchList.length; i++) { %>
+                    <div class="search_main_single flex_center">
+                        <% if(searchList[i].cover_img){ %>
+                            <% if(searchList[i].item_type == 3){ %>
+                                <div class="video_play">
+                                    <img class="search_back_img" src="<%= searchList[i].cover_img %>" alt="">
+                                    <img class="searchplay" src="/img/search/play.png" alt="">
+                                    <div class="hideblock"></div>
+                                </div>
+                            <% }else{ %>
+                                <img class="search_back_img" src="<%= searchList[i].cover_img %>" alt="">
+                            <% } %>
+                        <%  } %>
+                        <div class="search_main_single_middle">
+                            <% if(searchList[i].item_type == 1){ %>
+                                <a class="search_name" href="/activeDetial?id=<%= searchList[i].id %>"><%- helper.changeTitle(searchList[i].title,text)%></a>
+                            <% }else if(searchList[i].item_type == 2){ %>
+                                <a class="search_name" href="/newsDetial?id=<%= searchList[i].id %>"><%- helper.changeTitle(searchList[i].title,text)%></a>
+                            <% }else if(searchList[i].item_type == 3){ %>
+                                <div class="video_title">
+                                    <div class="video_country">
+                                        <p>中文</p>
+                                    </div>
+                                    <a class="search_name" href="/videoDetial?id=<%= searchList[i].id %>"><%- helper.changeTitle(searchList[i].title,text)%></a>
+                                </div>
+                            <% }else{ %>
+                                <div class="search_text">
+                                    <% if(searchList[i].item_type == 4){ %>
+                                        <img src="/img/newDataCenter/pdf.png" alt="">
+                                    <% }else{ %>
+                                        <img src="/img/newDataCenter/ppt.png" alt="">
+                                    <%  } %>
+                                    <% if(searchList[i].item_type == 4){ %>
+                                        <a class="search_name" href="/newDataDetial?type=1&id=<%= searchList[i].id %>"><%- helper.changeTitle(searchList[i].title,text)%></a>
+                                    <% }else if(searchList[i].item_type == 5){ %>
+                                        <a class="search_name" href="/newDataDetial?type=2&id=<%= searchList[i].id %>"><%- helper.changeTitle(searchList[i].title,text)%></a>
+                                    <% }else if(searchList[i].item_type == 6){ %>
+                                        <a class="search_name" href="/newDataDetial?type=3&id=<%= searchList[i].id %>"><%- helper.changeTitle(searchList[i].title,text)%></a>
+                                    <% }else{ %>
+                                        <a class="search_name" href="/policyDetial?id=<%= searchList[i].id %>"><%- helper.changeTitle(searchList[i].title,text)%></a>
+                                    <% } %>
+                                </div>
+                            <%  } %>
+                            <% if(searchList[i].describe){ %>
+                                <% if(searchList[i].item_type == 3){ %>
+                                    <div class="desc"><%- searchList[i].describe %> </div>
+                                <% }else{ %>
+                                    <p class="desc"><%= searchList[i].describe %> </p>
+                                <% } %>
+                            <% } %>
+                            <div class="search_main_single_right">
+                                <% if(searchList[i].item_type == 1){ %>
+                                    <p class="top">通知公告</p>
+                                    <% if(searchList[i].origin){ %>
+                                        <p class="end"><%= searchList[i].origin %></p>
+                                    <% } %>
+                                    <p class="end"><%= helper.relativeTime(searchList[i].create_time,"YYYY-MM-DD") %></p>
+                                <% }else if(searchList[i].item_type == 2){ %>
+                                    <% if(searchList[i].type == 1){ %>
+                                        <p class="top">媒体新闻</p>
+                                    <% }else{ %>
+                                        <p class="top">联盟新闻</p>
+                                    <%  } %>
+                                    <% if(searchList[i].origin){ %>
+                                        <p class="end"><%= searchList[i].origin %></p>
+                                    <% } %>
+                                    <p class="end"><%= helper.relativeTime(searchList[i].create_time,"YYYY-MM-DD") %> </p>
+                                <% }else if(searchList[i].item_type == 3){ %>
+                                    <p class="top">视频中心</p>
+                                    <p class="end"><%= helper.relativeTime(searchList[i].create_time,"YYYY-MM-DD") %> </p>
+                                <% }else{ %>
+                                    <p style="margin-left: 52px;" class="top">资料中心</p>
+                                    <% if(searchList[i].origin){ %>
+                                        <p class="end"><%= searchList[i].origin %></p>
+                                    <% } %>
+                                    <p class="end"><%= helper.relativeTime(searchList[i].create_time,"YYYY-MM-DD") %> </p>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            <% }else{ %>
+                <div class="no_search">
+                    <img src="/img/nosearch.png" alt="">
+                    <div class="no_search_right">
+                        <p>很抱歉，暂未找到您要的信息</p>
+                        <p>试试用简短的关键词</p>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        <div style="height: 30px;"></div>
+        <% include ./component/footer.html %>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+
+<script>
+    document.getElementById("headerSearch").style.display = "none"
+    document.getElementById('searchinput').value = '<%= text %>'
+    document.getElementById('type<%= type %>').className = "search_main_tab_single select"
+    function goSearching() {
+        if (document.getElementById('searchinput').value) {
+            window.location.href = "/search?text=" + document.getElementById('searchinput').value
+        } else {
+            alert('请输入搜索内容！')
+        }
+    }
+
+    function handleMain() {
+        window.location.href = "/home"
+    }
+
+    function jumpMyHref(href) {
+        window.location.href = href
+    }
+
+    function changeType(type) {
+        window.location.href = "/search?text=<%= text %>&type="+type
+    }
+    
+</script>
+
+</html>

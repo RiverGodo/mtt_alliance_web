@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>活动详情</title>
+    <link rel="stylesheet" href="/css/active/activeDetial.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+    <!-- <script src="/static/js/qrcode.js"></script> -->
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ../component/header.html %>
+        <% include ../component/maintab.html %>
+        <% include ../component/search_wind.html %>
+        <div class="active_detial">
+            <p class="top_href"><span onclick="handleMain()">首页 </span> / <span
+                    onclick="jumpMyHref('/allActive')">通知公告</span> / <span style="color: #2761C1;">
+                    <% if(activeDetial.type == 1){ %>
+                    直播预告
+                    <% }else if(activeDetial.type == 2){  %>
+                    专题讲座
+                    <% }else if(activeDetial.type == 3){ %>
+                    直播培训
+                    <% }else{ %>
+                    在线会议
+                    <% } %>
+                </span></p>
+            <div class="active_detial_main">
+                <div class="active_top">
+                    <p class="active_title"><%= activeDetial.title %></p>
+                    <p class="active_desc">
+                        <% if(activeDetial.type == 1){ %>
+                        直播预告
+                        <% }else if(activeDetial.type == 2){  %>
+                        专题讲座
+                        <% }else if(activeDetial.type == 3){ %>
+                        直播培训
+                        <% }else{ %>
+                        在线会议
+                        <% } %>
+                        &nbsp;&nbsp;&nbsp;来源：<%= activeDetial.origin %>
+                        &nbsp;&nbsp;&nbsp;<%= helper.relativeTime(activeDetial.create_time,'YYYY年MM月DD日') %>
+                    </p>
+                </div>
+                <div class="active_main">
+                    <% if(activeJsonDetial.background.live_url){ %> 
+                        <div onclick="openHref('<%= helper.judgeTime(activeJsonDetial.background.begin_live_time,activeJsonDetial.background.end_live_time,activeJsonDetial.background.live_url) %>')" class="urls">
+                            <img class="backurl" src="<%= activeJsonDetial.banner.url %>" alt="">
+                            <div class="hide_block"></div>
+                            <img class="play" src="/img/video/play.png" alt="">
+                        </div>
+                    <% }else{ %>
+                        <div class="urls">
+                            <img class="backurl" src="<%= activeJsonDetial.banner.url %>" alt="">
+                        </div>
+                    <% } %>
+                    <div class="active_detial_main_end">
+                        <% if(!activeJsonDetial.background.hidden){ %>
+                            <div class="active_time">
+                                <div class="active_time_left">
+                                    <div class="active_time_left_top">
+                                        <img src="/img/active/tv.png" alt="">
+                                        <p>直播时间</p>
+                                    </div>
+                                    <div class="active_time_left_middle">
+                                        <p><%= helper.relativeTime(activeJsonDetial.background.begin_live_time,'YYYY年MM月DD日 HH:mm') %>至<%= helper.relativeTime(activeJsonDetial.background.end_live_time,'HH:mm') %></p>
+                                    </div>
+                                    <div onclick="openHref('<%= helper.judgeTime(activeJsonDetial.background.begin_live_time,activeJsonDetial.background.end_live_time,activeJsonDetial.background.live_url) %>')" class="active_time_left_end">
+                                        <p style="margin-left: 20px;">进入直播间</p>
+                                        <p style="margin-left: 10px;">>></p>
+                                    </div>
+                                </div>
+                                <div class="active_time_right">
+                                    <img src="/img/aboutus/ercode.png" alt="">
+                                    <!-- <div class="qr-container" id="qrcode"></div> -->
+                                    <p>移动端扫码观看直播</p>
+                                </div>
+                            </div>
+                            <% } %>
+                        <% if(!activeJsonDetial.background.hidden){ %>
+                        <div class="detial">
+                            <div class="detial_top">
+                                <p>会议背景</p>
+                            </div>
+                            <div class="detial_desc">
+                                <%- activeJsonDetial.background.data %>
+                            </div>
+                        </div>
+                        <% } %>
+                        
+                        <% if(activeDetial.guest_list.length != 0){ %>
+                            <div class="people">
+                                <div class="people_top">
+                                    <p>特约嘉宾</p>
+                                </div>
+                                <% for (let i = 0; i < activeDetial.guest_list.length; i++) { %>
+                                <div class="people_single">
+                                    <img class="header_people" src="<%= activeDetial.guest_list[i].head_img %>" alt="">
+                                    <div class="people_middle">
+                                        <p class="name"><%= activeDetial.guest_list[i].name %></p>
+                                        <p class="desc"><%= activeDetial.guest_list[i].short_describe %></p>
+                                    </div>
+                                    <img class="rightarrow" src="/img/newindex/rightarrow.png" alt="">
+                                </div>
+                                <% } %>
+                            </div>
+                        <% } %>
+                        <% if(!activeJsonDetial.guest_ex.hidden){ %>
+                            <div class="guest_ex">
+                                <p class="title"><%= activeJsonDetial.guest_ex.title %> </p>
+                                <div class="guest_ex_list">
+                                    <% for (let i = 0; i < activeJsonDetial.guest_ex.data.length; i++) { %>
+                                        <p class="guest_ex_list_single">·<%= activeJsonDetial.guest_ex.data[i] %> </p>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% } %>
+                        <% if(!activeJsonDetial.schedule.hidden){ %>
+                            <div class="detial">
+                                <div class="detial_top">
+                                    <p>会议日程</p>
+                                </div>
+                                <div class="detial_table">
+                                    <table>
+                                        <tr style="background-color:#5286E6;">
+                                            <th width="140">时间</th>
+                                            <th style="border-left: 1px solid #ffffff;border-right: 1px solid #ffffff;" width="440">主题</th>
+                                            <th width="140">发言人</th>
+                                        </tr>
+                                        <% for (let i = 0; i < activeJsonDetial.schedule.data.length; i++) { %>
+                                            <tr>
+                                                <td style="text-align: center;">
+                                                    <%= activeJsonDetial.schedule.data[i]['时间'].begin %>
+                                                    <% if(activeJsonDetial.schedule.data[i]['时间'].begin){ %>-<% } %>
+                                                    <%= activeJsonDetial.schedule.data[i]['时间'].end %> </td>
+                                                <td style="border-left: 1px solid #ffffff;border-right: 1px solid #ffffff;padding-left: 10px;"><%= activeJsonDetial.schedule.data[i]['主题'] %></td>
+                                                <td style="text-align: center;"><%= activeJsonDetial.schedule.data[i]['发言人'] %></td>
+                                            </tr>
+                                        <% } %>
+                                    </table>
+                                </div>
+                            </div>
+                        <% } %>
+                        <% if(!activeJsonDetial.contact.hidden){ %>
+                            <div class="detial">
+                                <div class="detial_top">
+                                    <p>会议联系</p>
+                                </div>
+                                <div class="detial_content">
+                                    <%- activeJsonDetial.contact.data %>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% include ../component/footer_copyright.html %>
+</body>
+<% include ../component/component_js.html %>
+<script>
+    function handleHome() {
+        window.location.href = "/home"
+    }
+ console.log('<%=activeJsonDetial.background.live_url %>');
+
+    function handleAllActive() {
+        window.location.href = "/allActive"
+    }
+</script>
+<script>
+    function openHref(url) {
+      if (url == 2) {
+        alert('直播已结束')
+      }else if(url == 1){
+        alert('直播未开始')
+      }else{
+        window.open(url)
+      }
+    }
+</script>
+
+</html>

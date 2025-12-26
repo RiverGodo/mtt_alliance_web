@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>资料中心</title>
+    <link rel="stylesheet" href="/css/dataCenter.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+<body>
+    <div style="min-width:1200px;background: #f1f3f5;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div style="height: 100px;width: 100%;position: fixed;background: #f1f3f5;z-index: 3;" class="blocks_center"></div>
+        <div class="aboutus flex_center">
+            <div class="aboutus_left">
+                <div onclick="showChild()" class="aboutus_left_single ">
+                    <div class="flex_center">
+                        <div id="tablaft1" class="aboutus_left_single_block"></div>
+                        <div class="aboutus_left_single_title flex_center">
+                            <p>新冠肺炎专题</p>
+                            <img style="display: none;" id="datadown" src="/img/dataCenter/down.png" alt="">
+                            <img  id="dataup" src="/img/dataCenter/up.png" alt="">
+                        </div>
+                    </div>
+
+                </div>
+                <div style="display: none;" id="tab2" class="tab2">
+                    <div onclick="changeAboutTab(1,1)" id="datablue1" class="tab2_single datablue flex_center">
+                        <!-- <span>▶</span> -->
+                        <img id="tab2_img1" src="/img/dataCenter/triangle1.png" alt="">
+                        <img id="tab2_img2" src="/img/dataCenter/triangle2.png" alt="">
+                        <p>知识库</p>
+                    </div>
+                    <div onclick="changeAboutTab(1,2)" id="datablue2" class="tab2_single flex_center">
+                        <!-- <span>▶</span> -->
+                        <img id="tab2_img1" src="/img/dataCenter/triangle1.png" alt="">
+                        <img id="tab2_img2" src="/img/dataCenter/triangle2.png" alt="">
+                        <p>专家报告</p>
+                    </div>
+                </div>
+                <div onclick="changeAboutTab(3,3)" class="aboutus_left_single flex_center">
+                    <div id="tablaft3" style="background: #fff;" class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title">
+                        <p>相关政策文件</p>
+                    </div>
+                </div>
+            </div>
+            <div class="aboutus_right">
+                <div id="aboutus1" class="aboutus_right_main">
+                    <div id="paper1" class="paper_main">
+                        <div class="paper_main_title">
+                            <p>知识库</p>
+                        </div>
+                        <div class="paper_main_desc">
+                           <div class="data_center_main">
+                            <div class="data_center_main_top ">
+                                <div onclick="handleOpList()" class="flex_center">
+                                    <img id="konwmenu1" class="center_list" src="/img/dataCenter/konwmenu.png" alt="">
+                                    <img id="konwmenu2" style="display: none;" class="center_list" src="/img/dataCenter/konwmenu2.png" alt="">
+                                    <p id="titleindex" class="center_title">Clincal Protocols for Diagnosis and Treatment of COVID-19</p>
+                                    <img id="centerarrow1" class="center_arrow" src="/img/dataCenter/down.png" alt="">
+                                    <img id="centerarrow2" style="display: none;" class="center_arrow" src="/img/dataCenter/up.png" alt="">
+                                </div>
+                                <div style="display: none;" id="centerblock" class="center_block">
+                                    <div onclick="handleSelect(1)" id="centersingle1" class="center_block_single selected flex_center">
+                                        <img src="/img/dataCenter/select.png" alt="">
+                                        <p>Clincal Protocols for Diagnosis and Treatment of COVID-19</p>
+                                    </div>
+                                    <div onclick="handleSelect(2)" id="centersingle2" class="center_block_single flex_center">
+                                        <img src="/img/dataCenter/select.png" alt="">
+                                        <p>General Experiences</p>
+                                    </div>
+                                    <div onclick="handleSelect(3)" id="centersingle3" class="center_block_single flex_center">
+                                        <img src="/img/dataCenter/select.png" alt="">
+                                        <p>Laboratory Testing and Epidemiology</p>
+                                    </div>
+                                    <div onclick="handleSelect(4)" id="centersingle4" class="center_block_single flex_center">
+                                        <img src="/img/dataCenter/select.png" alt="">
+                                        <p>Dosonfection and Personal Protection</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="dataList1" class="data_center_main_list">
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Treatment Protocol for COVID-19 Severe and Critical Cases (Trial version 2)</p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-14</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Diagnosis and Treatment Protocol for Novel Coronavirus Pneumonia (Trial Version 7)</p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="dataList2" style="display: none;" class="data_center_main_list">
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Norms for Prevention and Control Practice in Grass-roots Medical and Health Institutions </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-14</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Guidelines for Epidemiological Investigation of COVID-19 </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Guidelines for Investigation and Management of Close Contacts of COVID-19 Cases </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Briefing on China's Experience on COVID-19 Response </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>WHO-China Joint Mission on COVID-19 Final Report </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Guidelines for COVID-19 Epidemiological Investigations </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Technical Guidelines for Disinfection of Special Sites for COVID-19 </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Guidelines for Investigation and Management of Close Contacts of COVID-19 Cases </p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="dataList3" style="display: none;" class="data_center_main_list">
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Laboratory Testing for COVID-19 (RT PCR and Antibody testing)</p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-14</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Laboratory Testing for COVID-19</p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Technical Guidelines for COVID-19 Laboratory Testing</p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-07</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="dataList4" style="display: none;" class="data_center_main_list">
+                                <div class="list_single">
+                                    <div class="list_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>Guidelines for Personal Protection of Specific Groups from COVID-19</p>
+                                    </div>
+                                    <div class="list_single_bottom flex_center">
+                                        <div class="cycle"></div>
+                                        <p class="time">2020-04-14</p>
+                                    </div>
+                                </div>
+                            </div>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="aboutus2" style="display: none;" class="aboutus_right_main">
+                    <div id="paper2" class="paper_main">
+                        <div class="paper_main_title">
+                            <p>专家报告</p>
+                        </div>
+                        <div class="paper_main_desc">
+                            <div class="data_center_main">
+                             <div class="data_center_main_top ">
+                                 <div onclick="handleOpListjr()" class="flex_center">
+                                     <img id="konwmenujr1" class="center_list" src="/img/dataCenter/konwmenu.png" alt="">
+                                     <img id="konwmenujr2" style="display: none;" class="center_list" src="/img/dataCenter/konwmenu2.png" alt="">
+                                     <p id="titleindexjr" class="center_title">Clincal Protocols for Diagnosis and Treatment of COVID-19</p>
+                                     <img id="centerarrowjr1" class="center_arrow" src="/img/dataCenter/down.png" alt="">
+                                     <img id="centerarrowjr2" style="display: none;" class="center_arrow" src="/img/dataCenter/up.png" alt="">
+                                 </div>
+                                 <div style="display: none;" id="centerblockjr" class="center_block">
+                                     <div onclick="handleSelectjr(1)" id="centersinglejr1" class="center_block_singlejr selected flex_center">
+                                         <img src="/img/dataCenter/select.png" alt="">
+                                         <p>Technical Guidelines and General  Experiences</p>
+                                     </div>
+                                     <div onclick="handleSelectjr(2)" id="centersinglejr2" class="center_block_singlejr flex_center">
+                                         <img src="/img/dataCenter/select.png" alt="">
+                                         <p>Press Broefing and News Report</p>
+                                     </div>
+                                     <div onclick="handleSelectjr(3)" id="centersinglejr3" class="center_block_singlejr flex_center">
+                                         <img src="/img/dataCenter/select.png" alt="">
+                                         <p>Laboratory Testing and Epidemiology</p>
+                                     </div>
+                                     <div onclick="handleSelectjr(4)" id="centersinglejr4" class="center_block_singlejr flex_center">
+                                         <img src="/img/dataCenter/select.png" alt="">
+                                         <p>Clinical Diagnosis and Treatment</p>
+                                     </div>
+                                     <div onclick="handleSelectjr(5)" id="centersinglejr5" class="center_block_singlejr flex_center">
+                                        <img src="/img/dataCenter/select.png" alt="">
+                                        <p>Disinfection and Personal Protection</p>
+                                    </div>
+                                 </div>
+                             </div>
+                             <div id="dataListjr1" class="data_center_main_listjr">
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/01.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Briefing on China's Experience on COVID-19 Response</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/02.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Diagnosis and Treatment Protocol of COVID-19 in China</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/03.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Technical Training for Protocol for Prevention and Control of …</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/04.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Technical Training for Guidelines for Investigation and …</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/05.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Technical Training for Guidelines for Epidemiological Investigation…</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/06.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Answer Bank: Is COVID-19 more infectious and deadly than SARS?</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/07.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Applying 5G to remote CT scans on COVID-19 case</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/08.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">China's latest efforts to fight COVID-19 with sci-tech</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/09.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Chinese experts share experience with foreign colleagues on…</p>
+                                </div>
+                             </div>
+                             <div id="dataListjr2" style="display: none;" class="data_center_main_listjr">
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/12.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">The State Council Information Office briefs media and answer …</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/13.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Chinese respiratory disease expert: Clinical drug trials for …</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/10.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">The Point: Is COVID-19 like another seasonal flu?</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/15.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Chinese officials brief media on measures to prevent COVID-19 …</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/16.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Latest on China’s drug discovery, vaccine and detection reagent …</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/17.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">CGTN Think Tank on the battle against COVID-19</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/18.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Hubei officials brief media on novel coronavirus outbreak</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/19.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Hubei briefs media online on novel coronavirus outbreak</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/20.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Hubei officials brief on novel coronavirus control</p>
+                                </div>
+                             </div>
+                             <div id="dataListjr3" style="display: none;" class="data_center_main_listjr">
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/22.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Laboratory testing (RT-PCR) and biosafety of COVID-19 (French…</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/23.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">laboratory testing operation and biosafety of SARS-COV-2</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/24.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Technical Training for Laboratory testing for COVID-19</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/25.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Technical Guidelines for COVID-19 Laboratory Testing (V6)</p>
+                                </div>
+                             </div>
+                             <div id="dataListjr4" style="display: none;" class="data_center_main_listjr">
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/26.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Chinese frontline respiratory doctor shares COVID-19 experience…</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/27.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Answer Bank: Will COVID-19 patients suffer from any sequelae?</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/28.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Chinese expert explains reason for COVID-19 infection from TCM …</p>
+                                </div>
+                                <div class="video_single">
+                                    <div class="video_single_top"> 
+                                        <img class="video_back" src="/img/dataCenter/video/29.png" alt="">
+                                        <img class="play_video" src="/img/dataCenter/video/play.png" alt="">
+                                    </div>
+                                    <p class="video_title">Chinese doctors share COVID-19 experience with overseas medics</p>
+                                </div>
+                             </div>
+                             <div id="dataListjr5" style="display: none;" class="data_center_main_listjr">
+                             
+                            </div>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+                <div id="aboutus3" style="display: none;" class="aboutus_right_main">
+                    <div id="paper3" class="paper_main">
+                        <div class="paper_main_title">
+                            <p>相关政策文件</p>
+                        </div>
+                        <div class="paper_main_desc">
+                                <div class="data_center_single">
+                                    <div class="data_center_single_top flex_center">
+                                        <div class="cycle"></div>
+                                        <p>关于印发国家卫生健康委深入推进“一带一路”卫生健康交流合作知道意见(2018-2022)的通知</p>
+                                    </div>
+                                    <div class="data_center_single_end flex_center">
+                                        <div class="cycle"></div>
+                                        <p>发布时间：2020-04-14</p>
+                                        <span>|</span>
+                                        <p>文件格式：PDF</p>
+                                        <span>|</span>
+                                        <p>文件大小：1MB</p>
+                                        <span>|</span>
+                                        <img src="/img/aboutus/down1.png" alt="">
+                                        <p>文件下载</p>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer.html %>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function changeAboutTab(id,type) {
+        let desd = document.getElementsByClassName("aboutus_right_main")
+        let tabdsd = document.getElementsByClassName("aboutus_left_single_block")
+        let blue = document.getElementsByClassName("tab2_single")
+        for (let i = 0; i < desd.length; i++) {
+            desd[i].style.display = "none"
+        }
+        for (let p = 0; p < tabdsd.length; p++) {
+            tabdsd[p].style.background = "#ffffff"
+        }
+        for (let d = 0; d < blue.length; d++) {
+            blue[d].className = "tab2_single flex_center"
+        }
+        if (type != 3) {
+            document.getElementById("datablue" + type).className = "tab2_single datablue flex_center" 
+        }
+        document.getElementById("aboutus" + type).style.display = "block"
+        document.getElementById("tablaft" + id).style.background = "#2761CE"
+    }
+
+    function showDetial(id) {
+        document.getElementById("paper"+id).style.display = "none"
+        document.getElementById('paperdetial'+id).style.display = "block"
+    }
+
+    function showPaper(id) {
+        document.getElementById("paper"+id).style.display = "block"
+        document.getElementById('paperdetial'+id).style.display = "none"
+    }
+
+    function showChild() {
+        if (document.getElementById('tab2').style.display == "block") {
+            document.getElementById('tab2').style.display = "none"
+            document.getElementById("datadown").style.display = "block"
+            document.getElementById("dataup").style.display = "none"
+        }else{
+            document.getElementById('tab2').style.display = "block"
+            document.getElementById("datadown").style.display = "none"
+            document.getElementById("dataup").style.display = "block"
+        }
+    }
+
+    function handleOpList() {
+        if (document.getElementById("centerblock").style.display == "none") {
+            document.getElementById("centerblock").style.display = "block"
+            document.getElementById("konwmenu1").style.display = "none"
+            document.getElementById("konwmenu2").style.display = "block"
+            document.getElementById("centerarrow1").style.display = "none"
+            document.getElementById("centerarrow2").style.display = "block"
+        }else{
+            document.getElementById("centerblock").style.display = "none"
+            document.getElementById("konwmenu1").style.display = "block"
+            document.getElementById("konwmenu2").style.display = "none"
+            document.getElementById("centerarrow1").style.display = "block"
+            document.getElementById("centerarrow2").style.display = "none"
+        }
+    }
+
+    function handleOpListjr() {
+        if (document.getElementById("centerblockjr").style.display == "none") {
+            document.getElementById("centerblockjr").style.display = "block"
+            document.getElementById("konwmenujr1").style.display = "none"
+            document.getElementById("konwmenujr2").style.display = "block"
+            document.getElementById("centerarrowjr1").style.display = "none"
+            document.getElementById("centerarrowjr2").style.display = "block"
+        }else{
+            document.getElementById("centerblockjr").style.display = "none"
+            document.getElementById("konwmenujr1").style.display = "block"
+            document.getElementById("konwmenujr2").style.display = "none"
+            document.getElementById("centerarrowjr1").style.display = "block"
+            document.getElementById("centerarrowjr2").style.display = "none"
+        }
+    }
+
+    function handleSelect(id) {
+        let ads = document.getElementsByClassName("center_block_single")
+        let abb = document.getElementsByClassName("data_center_main_list")
+        for (let d = 0; d < ads.length; d++) {
+            ads[d].className = "center_block_single flex_center"
+        }
+        for (let p = 0; p < abb.length; p++) {
+            abb[p].style.display = "none"
+        }
+        document.getElementById("dataList"+id).style.display = "block"
+        document.getElementById("titleindex").innerHTML = document.getElementById("centersingle"+id).children[1].innerHTML
+        document.getElementById("centersingle"+id).className = "center_block_single selected flex_center"
+        handleOpList()
+    }
+
+    function handleSelectjr(id) {
+        let ads = document.getElementsByClassName("center_block_singlejr")
+        let abb = document.getElementsByClassName("data_center_main_listjr")
+        for (let d = 0; d < ads.length; d++) {
+            ads[d].className = "center_block_singlejr flex_center"
+        }
+        for (let p = 0; p < abb.length; p++) {
+            abb[p].style.display = "none"
+        }
+        document.getElementById("dataListjr"+id).style.display = "flex"
+        document.getElementById("titleindexjr").innerHTML = document.getElementById("centersinglejr"+id).children[1].innerHTML
+        document.getElementById("centersinglejr"+id).className = "center_block_singlejr selected flex_center"
+        handleOpListjr()
+    }
+
+    showChild()
+</script>
+</html>

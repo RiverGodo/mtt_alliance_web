@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>国内培训</title>
+    <link rel="stylesheet" href="/css/inlandDev.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="talents">
+            <div class="talents_top flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <p class="select">国内培训</p>
+            </div>
+            <div class="talents_main">
+                <p class="talents_main_title">国内培训</p>
+                <div class="talents_main_block">
+                    <div onclick="handleInlandDetial(1)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/inlandDev/01.png" alt="">
+                        </div>
+                        <p class="title">国家职业资格培训计划</p>
+                        <p class="desc">为了促进医学卫生事业和健康管理产业的全面发展，为中国大健康产业培养复合型和实用型人才，切实提高医疗卫生保健服务水平和健康管理水平，提高医疗服务质量，提升百姓健康…</p>
+                    </div>
+                    <div onclick="handleInlandDetial(2)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/inlandDev/02.png" alt="">
+                        </div>
+                        <p class="title">国家职业资格培训健康管理师</p>
+                        <p class="desc">为了促进医学卫生事业和健康管理产业的全面发展，为中国大健康产业培养复合型和实用型人才，切实提高医疗卫生保健服务水平和健康管理水平，提高医疗服务质量，提升百姓健康…</p>
+                    </div>
+                    <div onclick="handleInlandDetial(3)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/inlandDev/03.png" alt="">
+                        </div>
+                        <p class="title">社区医疗培训项目</p>
+                        <p class="desc">为了促进医疗卫生领域的社区卫生工作建设的发展，为社区医疗培训的发展提供高质量的指导，医学人才培养联盟特别为社区卫生服务中心的中层干部和全科医生提供本次进修机会…</p>
+                    </div>
+                    <div onclick="handleInlandDetial(4)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/inlandDev/04.png" alt="">
+                        </div>
+                        <p class="title">大健康产业H-MBA领军项目计划</p>
+                        <p class="desc">为了促进大健康产业领域的全面发展，为中国大健康产业培养复合型大健康产业人才，医学人才培养联盟特别为医疗服务机构、健康管理机构、健康产品（服务）企业等相关健康产业…</p>
+                    </div>
+                    <div class="talents_main_block_single">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer.html %>
+        <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function handleInlandDetial(type) {
+        window.location.href = "/inlandDevDetial?type=" + type
+    }
+</script>
+
+</html>

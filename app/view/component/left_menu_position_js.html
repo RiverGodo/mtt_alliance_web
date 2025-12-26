@@ -1,0 +1,20 @@
+<script>
+  // 设置左侧菜单高度
+  function set_height(id) {
+    document.getElementById(id).style.height = document.getElementById("aboutus_left").offsetHeight + 'px'
+  }
+  // 调整左侧菜单定位
+  function set_position(id, position) {
+    var element = document.getElementById(id)
+    var defaultf_footer_height = 480
+    element.style.position = position
+    if(position === 'fixed'){
+      element.style.top = 170 + 'px'
+    }
+    if(position === 'absolute'){
+      let scrollTop = document.body.scrollTop || document.documentElement.scrollTop
+      console.log(scrollTop + 435-defaultf_footer_height)
+      element.style.top = scrollTop + 435-defaultf_footer_height + "px"
+    }
+  }
+</script>

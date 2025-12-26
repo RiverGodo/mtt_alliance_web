@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>活动详情</title>
+    <link rel="stylesheet" href="/css/news/newsDetial.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ../component/header.html %>
+        <% include ../component/maintab.html %>
+        <% include ../component/search_wind.html %>
+        <div class="active_detial">
+            <p class="top_href"><span onclick="handleMain()">首页 </span> / 
+                <% if(type == 0){ %> 
+                    <span onclick="handleAllActive()"> 全部新闻</span> 
+                <% }else if(type == 2){ %> 
+                    <span onclick="handleAllActive()"> 联盟新闻</span> 
+                <% }else{ %> 
+                    <span onclick="handleAllActive()"> 媒体报道</span> 
+                <% } %> 
+                / <span style="color:#2761C1"> 新闻详情</span></p>
+            <div class="active_detial_main">
+                <div class="active_detial_main_top">
+                    <p class="news_title"><%= newsDetial.title %> </p>
+                    <p class="news_desc">
+                        <% if(newsDetial.type == 1){ %> 
+                            媒体新闻
+                        <% }else{  %> 
+                            联盟新闻
+                        <% } %> 
+                        <% if(newsDetial.origin){ %>
+                            &nbsp;&nbsp;&nbsp;&nbsp;
+                            来源：<%= newsDetial.origin %> 
+                        <% } %> 
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <%= helper.relativeTime(newsDetial.create_time,'YYYY年MM月DD日') %>
+                    </p>
+                </div>
+                <div class="news_css">
+                    <%- newsDetial.body %> 
+                </div>
+                
+            </div>
+        </div>
+        <% include ../component/footer_copyright.html %>
+    </div>
+</body>
+<% include ../component/component_js.html %>
+<script>
+    function handleHome() {
+        window.location.href = "/home"
+    }
+    function  handleAllActive() {
+        window.location.href = "/newsList?type=<%= type %>"
+    }
+</script>
+
+</html>

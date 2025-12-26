@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>项目回顾</title>
+    <link rel="stylesheet" href="/css/itemDev.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <div class="talents">
+            <div class="talents_top flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <p class="select">项目回顾</p>
+            </div>
+            <div class="talents_main">
+                <p class="talents_main_title">项目回顾</p>
+                <div class="talents_main_block">
+                    <div onclick="handleItemDetial(1)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/itemDev/1.png" alt="">
+                        </div>
+                        <p class="title">中日医院管理及人文交流项目</p>
+                        <p class="desc">2019年中日医院管理及人文交流项目邀请三级医院领导和医院管理专家赴日本国立国际医疗中心，日本东京大学医院，东京都健康长寿医疗中心，龟田医疗中心等综合医疗机构进行短期交流，成功举办了三期，约五十多位三级医院领导和医院管理专家参加了赴日交流</p>
+                    </div>
+                    <div onclick="handleItemDetial(2)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/itemDev/2.png" alt="">
+                        </div>
+                        <p class="title">法中医学检验专业能力建设项目</p>
+                        <p class="desc">2019年6月，约30位中国医院的医学检验专业领军人才和医院管理者前往法国凡尔赛中心医院参加了这个为期一周的医学检验专业研修项目，交流内容包括：医学检验专业前沿学科发展和管理创新，集团医院的医学检验中心建设与供应链管理，基因检测与精准医学等。</p>
+                    </div>
+                    <div onclick="handleItemDetial(3)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/itemDev/3.png" alt="">
+                        </div>
+                        <p class="title">法国瑞典医院管理与医学人文交流</p>
+                        <p class="desc">2019年7月，11位中国三级医院的领导和管理专家参加了法国瑞典医院管理与医学人文交流项目。交流内容包括：新型医院管理模式，法国及瑞典公立医院组织架构和治理，卫生人力资源管理和绩效，新医院项目流程管理及其相应的建筑设计，医院信息系统，医患冲突管理，医院的应急管理、危机管理等</p>
+                    </div>
+                    <div onclick="handleItemDetial(4)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/itemDev/4.png" alt="">
+                        </div>
+                        <p class="title">英国剑桥医院管理与医学人文交流项目</p>
+                        <p class="desc">2019年我单位与英方共同组织，共有11位三级医院领导和医院管理专家参加了为期一周的交流活动。目的是加强中英两国医疗机构间的人员交流和医院管理能力建设，为中方医院管理者学习、借鉴英国医院管理运营等方面的先进经验搭建平台。交流内容包括：医疗体制；培训体系；医院管理；私人医疗；知识产权和知识转让；药物研发与临床试验等方面。</p>
+                    </div>
+                    <div onclick="handleItemDetial(5)" class="talents_main_block_single">
+                        <div class="hiden">
+                            <img src="/img/itemDev/5.png" alt="">
+                        </div>
+                        <p class="title">奥地利医院管理及医学人文交流项目</p>
+                        <p class="desc">2019年5月，13位来自中国三级医院的领导和管理专家参加了第一期中奥医院管理与医学人文交流项目。</p>
+                    </div>
+                    <div class="talents_main_block_single">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% include ./component/footer.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<script>
+    function handleItemDetial(type) {
+        window.location.href = "/itemDevDetial?type="+type
+    }
+</script>
+
+</html>

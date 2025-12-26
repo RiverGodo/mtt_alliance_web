@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>新闻列表</title>
+    <link rel="stylesheet" href="/css/news/newsList2.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ../component/header.html %>
+        <% include ../component/maintab.html %>
+        <% include ../component/search_wind.html %>
+        <div class="active_detial">
+            <div class="bread flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <% if(type == 0){ %>
+                    <p style="color: #2761CE;">全部新闻</p>
+                <% }else if(type == 2){ %>
+                    <p style="color: #2761CE;">联盟新闻</p>
+                <% }else{ %>
+                    <p style="color: #2761CE;">媒体报道</p>
+                <% } %>
+            </div>
+            <div class="news">
+                <div class="news_left">
+                    <div onclick="changeTabs(0)" id="lefttabs0" class="news_left_single">
+                        <div class="block"></div>
+                        <p>全部新闻</p>
+                    </div>
+                    <div onclick="changeTabs(2)" id="lefttabs2" class="news_left_single">
+                        <div class="block"></div>
+                        <p>联盟新闻</p>
+                    </div>
+                    <div onclick="changeTabs(1)" id="lefttabs1" class="news_left_single">
+                        <div class="block"></div>
+                        <p>媒体报道</p>
+                    </div>
+                </div>
+                <div class="news_main">
+                    <% for (let i = 0; i < newsList.length; i++) { %> 
+                        <div onclick="handleNewsDetial(<%= newsList[i].id %>)" class="newslist_single">
+                            <p class="title"><%= newsList[i].title %></p>
+                            <div class="bottom">
+                                <% if(newsList[i].cover_img){ %> 
+                                     <img src="<%= newsList[i].cover_img %>" alt="">
+                                <% } %> 
+                                <div class="bottom_right">
+                                    <p class="desc"><%= newsList[i].describe %></p>
+                                    <p class="bottom_desc">
+                                    <% if(newsList[i].type == 1){ %> 
+                                        <span class="type">媒体新闻</span>
+                                    <% }else{  %> 
+                                        <span class="type">联盟新闻</span>
+                                    <% } %> 
+                                    <span class="time"><%= helper.relativeTime(newsList[i].create_time,'YYYY·MM·DD') %></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <% include ../component/footer.html %>
+        <% include ../component/footer_copyright.html %>
+    </div>
+</body>
+<% include ../component/component_js.html %>
+<script>
+    function handleHome() {
+        window.location.href = "/home"
+    }
+    function  handleAllActive() {
+        window.location.href = "/allActive"
+    }
+    function handleVideoDetial() {
+        window.location.href = "/videoDetial"
+    }
+    function handleNewsDetial(id) {
+        window.location.href = "/newsDetial?id="+id+"&type=<%=type%>"
+    }
+    function changeTabs(id) {
+        window.location.href = "/newsList?type="+id
+    }
+    document.getElementById('lefttabs<%=type%>').className = "news_left_single active"
+</script>
+
+</html>

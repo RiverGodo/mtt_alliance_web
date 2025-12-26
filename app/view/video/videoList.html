@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ../component/component_meta.html %>
+    <% include ../component/component_css.html %>
+    <title>视频列表</title>
+    <link rel="stylesheet" href="/css/video/videoList.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+    <link rel="stylesheet" href="/css/layout/layout.css">
+</head>
+
+<body>
+    <div id="usnav" style="min-width:1200px;background: #ffffff;">
+        <% include ../component/header.html %>
+        <% include ../component/maintab.html %>
+        <% include ../component/search_wind.html %>
+        <div class="active_detial">
+            <div class="video_bread flex_center">
+                <p onclick="handleMain()">首页</p>
+                <span>/</span>
+                <p style="color:#2761CE">视频中心</p>
+            </div>
+            <p class="allvideo">全部视频</p>
+            <div class="video_main">
+               <%  for (let i = 0; i < videoList.length; i++) { %>
+                    <div onclick="handleVideoDetial(<%=videoList[i].id %>)" class="video_main_block">
+                        <img class="video_img" src="<%=videoList[i].cover_img %>" alt=""> 
+                        <div class="hideblock">
+                            <img src="/img/video/play.png" alt="">
+                        </div>
+                        <div class="video_main_block_bottom"> 
+                            <% if(videoList[i].language_id == 1){ %>
+                                <div class="video_type">
+                                    <span>中文</span>
+                                </div>
+                            <% }else{ %>
+                                <div class="video_type">
+                                    <span>英文</span>
+                                </div>
+                            <% } %>
+                            <p class="videodesc"><%=videoList[i].title %></p>
+                        </div>
+                    </div>
+               <% } %>
+                
+                <!-- <div onclick="handleVideoDetial('https://m.inmuu.com/v1/live/news/386256')" class="video_main_block">
+                    <img class="video_img" src="/img/video/11.png" alt="">
+                    <div class="video_main_block_bottom">
+                        <p class="videodesc">第十一期：战胜疫情 人才为本 医院重点学科人才培养经验交流会</p>
+                    </div>
+                </div>
+                <div onclick="handleVideoDetial('https://m.inmuu.com/v1/live/news/384030')" class="video_main_block">
+                    <img class="video_img" src="/img/video/10.png" alt="">
+                    <div class="video_main_block_bottom">
+                        <p class="videodesc">第十期：“战胜疫情  人才为本” 同济医院重点临床专科抗疫经验交流会</p>
+                    </div>
+                </div>
+                <div onclick="handleVideoDetial('https://m.inmuu.com/v1/live/news/376812')" class="video_main_block">
+                    <img class="video_img" src="/img/video/9.png" alt="">
+                    <div class="video_main_block_bottom">
+                        <p class="videodesc">第九期：战胜疫情 人才为本 呼吸与危重症人才培养经验交流会</p>
+                    </div>
+                </div>
+                <div onclick="handleVideoDetial('https://m.inmuu.com/v1/live/news/368811')" class="video_main_block">
+                    <img class="video_img" src="/img/video/8.png" alt="">
+                    <div class="video_main_block_bottom">
+                        <p class="videodesc">第八期：命运与共 全球战“疫” 海外华人华侨视频连线专题交流会</p>
+                    </div>
+                </div>
+                <div onclick="handleVideoDetial('https://m.inmuu.com/v1/live/news/367931')" class="video_main_block">
+                    <img class="video_img" src="/img/video/7.png" alt="">
+                    <div class="video_main_block_bottom">
+                        <p class="videodesc">第七期：命运与共 全球战“疫” 新冠肺炎临床诊疗技术国际交流会</p>
+                    </div>
+                </div> -->
+               
+            </div>
+            <% include ../component/paging.html %> 
+        </div>
+        <% include ../component/footer.html %>
+        <% include ../component/footer_copyright.html %>
+    </div>
+</body>
+<% include ../component/component_js.html %>
+<% include ../component/paging_js.html %>
+<script>
+    function handleHome() {
+        window.location.href = "/home"
+    }
+    function  handleAllActive() {
+        window.location.href = "/allActive"
+    }
+    function handleVideoDetial(id) {
+        // window.location.href = href
+        window.location.href = "/videoDetial?id=" + id
+    }
+   
+</script>
+
+</html>

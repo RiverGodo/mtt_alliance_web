@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <% include ./component/component_meta.html %>
+    <% include ./component/component_css.html %>
+    <title>成员与伙伴</title>
+    <link rel="stylesheet" href="/css/layout/layout.css">
+    <link rel="stylesheet" href="/css/member.css">
+    <link rel="stylesheet" href="/css/maintab.css">
+</head>
+
+<body>
+    <div style="min-width:1200px;background: #ffffff;">
+        <% include ./component/header.html %>
+        <% include ./component/maintab.html %>
+        <% include ./component/search_wind.html %>
+        <!-- <div style="height: 100px;width: 100%;position: fixed;z-index: 3;" class="blocks_center"></div> -->
+        <div class="aboutus flex_center">
+            <div class="aboutus_left" id="aboutus_left">
+                <div id="tablaft1" style="margin-bottom: 30px;" onclick="changeAboutTab(1,1)"
+                    class="aboutus_left_single flex_center">
+                    <div class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title flex_center">
+                        <p>联盟成员</p>
+                    </div>
+                </div>
+                <!-- <div style="height: 0px;" id="tab2" class="tab2">
+                    <div onclick="changeAboutTab(1,1)" id="datablue1" class="tab2_single datablue flex_center">
+                        <img id="tab2_img1" src="/img/dataCenter/triangle1.png" alt="">
+                        <img id="tab2_img2" src="/img/dataCenter/triangle2.png" alt="">
+                        <p>理事长单位</p>
+                    </div>
+                    <div onclick="changeAboutTab(1,1)" id="datablue2" class="tab2_single flex_center">
+                        <img id="tab2_img1" src="/img/dataCenter/triangle1.png" alt="">
+                        <img id="tab2_img2" src="/img/dataCenter/triangle2.png" alt="">
+                        <p>副理事长单位</p>
+                    </div>
+                    <div onclick="changeAboutTab(1,1)" id="datablue2" class="tab2_single flex_center">
+                        <img id="tab2_img1" src="/img/dataCenter/triangle1.png" alt="">
+                        <img id="tab2_img2" src="/img/dataCenter/triangle2.png" alt="">
+                        <p>其它成员单位</p>
+                    </div>
+                </div> -->
+                <div id="tablaft2" onclick="changeAboutTab(2,1)" class="aboutus_left_single flex_center">
+                    <div class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title">
+                        <p>合作伙伴</p>
+                    </div>
+                </div>
+                <div id="tablaft3" class="aboutus_left_single lock flex_center">
+                    <div class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title">
+                        <p>专家委员会</p>
+                    </div>
+                </div>
+                <div id="tablaft4" onclick="changeAboutTab(4,4)" class="aboutus_left_single flex_center">
+                    <div class="aboutus_left_single_block"></div>
+                    <div class="aboutus_left_single_title">
+                        <p>加入联盟</p>
+                    </div>
+                </div>
+            </div>
+            <div class="aboutus_right">
+                <div id="aboutus1" style="display: none;" class="aboutus_right_main">
+                    <div id="paper1" class="paper_main">
+                        <div class="paper_main_title">
+                            <p>理事长单位</p>
+                        </div>
+                        <div class="paper_main_desc">
+                            <% for (let q = 0; q < memberList.length; q++) { %>
+                            <% if(memberList[q].type == 1){ %>
+                            <div onclick="showDetial('<%= memberList[q].id %>','<%= memberList[q].url %>')"
+                                class="paper_main_single flex_center">
+                                <% if(memberList[q].logo){ %>
+                                <img class="branwdo" src="<%= memberList[q].logo %>" alt="">
+                                <% }else{ %>
+                                <img class="branwdo" src="/img/meeting/defaultheader.png" alt="">
+                                <% } %>
+                                <p><%= memberList[q].company_name %> </p>
+                            </div>
+                            <% } %>
+                            <% } %>
+                            <div style="border:none" class="paper_main_single flex_center">
+
+                            </div>
+                        </div>
+                        <div class="paper_main_title">
+                            <p>名誉理事长单位</p>
+                        </div>
+                        <div class="paper_main_desc">
+                            <% for (let q = 0; q < memberList.length; q++) { %>
+                            <% if(memberList[q].type == 2){ %>
+                            <div onclick="showDetial('<%= memberList[q].id %>','<%= memberList[q].url %>')"
+                                class="paper_main_single flex_center">
+                                <% if(memberList[q].logo){ %>
+                                <img class="branwdo" src="<%= memberList[q].logo %>" alt="">
+                                <% }else{ %>
+                                <img class="branwdo" src="/img/meeting/defaultheader.png" alt="">
+                                <% } %>
+                                <p><%= memberList[q].company_name %> </p>
+                            </div>
+                            <% } %>
+                            <% } %>
+                        </div>
+                        <div class="paper_main_title">
+                            <p>副理事长单位</p>
+                        </div>
+                        <div class="paper_main_desc">
+                            <% for (let q = 0; q < memberList.length; q++) { %>
+                            <% if(memberList[q].type == 3){ %>
+                            <div onclick="showDetial('<%= memberList[q].id %>','<%= memberList[q].url %>')"
+                                class="paper_main_single flex_center">
+                                <% if(memberList[q].logo){ %>
+                                <img class="branwdo" src="<%= memberList[q].logo %>" alt="">
+                                <% }else{ %>
+                                <img class="branwdo" src="/img/meeting/defaultheader.png" alt="">
+                                <% } %>
+                                <p><%= memberList[q].company_name %> </p>
+                            </div>
+                            <% } %>
+                            <% } %>
+                            <div style="border:none" class="paper_main_single flex_center">
+
+                            </div>
+                        </div>
+                        <div class="paper_main_title">
+                            <p>成员单位</p>
+                        </div>
+                        <div class="paper_main_desc">
+                            <% for (let q = 0; q < memberList.length; q++) { %>
+                            <% if(memberList[q].type == 4){ %>
+                            <div onclick="showDetial('<%= memberList[q].id %>','<%= memberList[q].url %>')"
+                                class="paper_main_single flex_center">
+                                <% if(memberList[q].logo){ %>
+                                <img class="branwdo" src="<%= memberList[q].logo %>" alt="">
+                                <% }else{ %>
+                                <img class="branwdo" src="/img/meeting/defaultheader.png" alt="">
+                                <% } %>
+                                <p><%= memberList[q].company_name %> </p>
+                            </div>
+                            <% } %>
+                            <% } %>
+                            <% for (let q = 0; q < memberList.length; q++) { %>
+                            <% if(memberList[q].type == 6){ %>
+                            <div onclick="showDetial('<%= memberList[q].id %>','<%= memberList[q].url %>')"
+                                class="paper_main_single flex_center">
+                                <% if(memberList[q].logo){ %>
+                                <img class="branwdo" src="<%= memberList[q].logo %>" alt="">
+                                <% }else{ %>
+                                <img class="branwdo" src="/img/meeting/defaultheader.png" alt="">
+                                <% } %>
+                                <p><%= memberList[q].company_name %> </p>
+                            </div>
+                            <% } %>
+                            <% } %>
+                        </div>
+                    </div>
+                    <div style="display: none;" id="paperdetial1" class="paper_detial">
+                        <div class="paper_main_title flex_center">
+                            <p>单位介绍</p>
+                            <div onclick="showPaper(1)" class="paper_back flex_center">
+                                <img src="/img/member/back.png" alt="">
+                                <span>返回</span>
+                            </div>
+                        </div>
+                        <div class="introduce">
+                            <div class="introduce_top">
+                                <img id="conpanylogo" style="width:100px" class="introduce_top_img" src="" alt="">
+                                <p id="conpanyname" class="title"></p>
+                                <p id="conpanydesc" class="desc"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="aboutus2" style="display: none;" class="aboutus_right_main">
+                    <div id="paper2" class="paper_main">
+                        <div class="paper_main_title">
+                            <p>合作伙伴</p>
+                        </div>
+                        <div class="paper_main_desc">
+                            <% for (let q = 0; q < memberList.length; q++) { %>
+                            <% if(memberList[q].type == 5){ %>
+                            <div onclick="showDetial('<%= memberList[q].id %>','<%= memberList[q].url %>')"
+                                class="paper_main_single flex_center">
+                                <% if(memberList[q].logo){ %>
+                                <img src="<%= memberList[q].logo %>" alt="">
+                                <% }else{ %>
+                                <img src="/img/meeting/defaultheader.png" alt="">
+                                <% } %>
+                                <p><%= memberList[q].company_name %> </p>
+                            </div>
+                            <% } %>
+                            <% } %>
+                        </div>
+                        <!-- <img onclick="showDetial(2)" style="width: 700px;cursor: pointer;" src="/img/member/page2.jpg" alt=""> -->
+                    </div>
+                    <div style="display: none;" id="paperdetial2" class="paper_detial">
+                        <div class="paper_main_title flex_center">
+                            <p>合作伙伴</p>
+                            <div onclick="showPaper(2)" class="paper_back flex_center">
+                                <img src="/img/member/back.png" alt="">
+                                <span>返回</span>
+                            </div>
+                        </div>
+                        <!-- <img style="width: 700px;cursor: pointer;" src="/img/member/desc2.jpg" alt=""> -->
+                        <div class="introduce_top">
+                            <img id="conpanylogo2"
+                                style="width:100px;margin: 0 auto;display: block;margin-bottom: 10px;"
+                                class="introduce_top_img" src="" alt="">
+                            <p id="conpanyname2" style="text-align: center;margin-bottom: 20px;" class="title"></p>
+                            <p id="conpanydesc2" class="desc"></p>
+                        </div>
+                    </div>
+                </div>
+                <div id="aboutus3" style="display: none;" class="aboutus_right_main">
+                    <div id="paper3" class="paper_main">
+                        <div class="paper_main_title">
+                            <p>专家委员会</p>
+                        </div>
+                        <div class="paper_main_desc">
+                            <% for (let q = 0; q < 12; q++) { %>
+                            <div onclick="showDetial(3)" class="paper_main_single_people flex_center">
+                                <img src="/img/member/lei.png" alt="">
+                                <div class="paper_main_single_right">
+                                    <p class="name">雷光华</p>
+                                    <p class="desc">中南大学湘雅医院院长、二级教授、主任医师、博士生导师</p>
+                                </div>
+                            </div>
+                            <% } %>
+                        </div>
+                        <!-- <img onclick="showDetial(3)" style="width: 700px;cursor: pointer;" src="/img/member/page3.jpg" alt=""> -->
+                    </div>
+                    <div style="display: none;" id="paperdetial3" class="paper_detial">
+                        <div class="paper_main_title flex_center">
+                            <p>简介</p>
+                            <div onclick="showPaper(3)" class="paper_back flex_center">
+                                <img src="/img/member/back.png" alt="">
+                                <span>返回</span>
+                            </div>
+                        </div>
+                        <div class="people_block">
+                            <img src="/img/member/lei2.png" alt="">
+                            <div class="people_block_right">
+                                <p class="name">雷光华</p>
+                                <p class="desc">中南大学湘雅医院院长、二级教授、主任医师、博士生导师</p>
+                                <p class="text">
+                                    入选国家万人计划领军人才，教育部长江学者特聘教授，科技部中青年科技创新领军人才，国家卫生计生突出贡献中青年专家，享受国务院特殊津贴专家，湖南省芙蓉学者特聘教授，湖南省科技领军人才，湖南省骨科领军人才，湖南省高校学科带头人，湖南省首届优秀科技工作者，中南大学“湘雅名医”。任国家老年疾病临床医学研究中心副主任，骨关节退变与损伤湖南省重点实验室主任，湖南省关节外科临床医学研究中心主任。兼任全国骨关节炎委员会副主委、中华医学会运动医疗分会委员、中华医学会骨科分会关节外科学组委员、湖南省医学会骨科学专业委员会侯任主委、《中国内镜杂志》主编。
+                                </p>
+                                <p class="text">
+                                    擅长人工关节置换、翻修与关节镜微创手术治疗各种关节伤病，尤其在髌股关节炎、髌骨不稳/脱位和软骨损伤治疗等方面处于国内领先水平。带领团队一直致力于关节运动损伤和退变的发生机理与防治研究，取得了一系列原创性成果，明确了国人骨关节炎的部分危险因素，创新和规范了骨关节炎防治体系。
+                                </p>
+                                <p class="text">新冠肺炎疫情发生之后，雷光华作为中南大学湘雅医院新冠肺炎疫情防控领导小组组长， 同时指挥着2条战场，
+                                    一个是湘雅医院支援湖北医疗队的战场，一个是湘雅医院本部的疫情防控和患者救治战场，事无巨细地亲自指挥和参与各个条线的工作；前后共有142名湘雅医院医务人员增援湖北各地；
+                                    动员全员职工、校园等各界力量，在防护物资极度紧缺的情况下，保障了湖北最前线人员的物资供应，
+                                    同时湘雅医院本部在救治新冠患者过程中，实现了确诊患者零死亡，医务人员零感染，院内传播零发生的“三个零目标”。 </p>
+                            </div>
+                        </div>
+                        <!-- <img style="width: 700px;cursor: pointer;" src="/img/member/desc3.jpg" alt=""> -->
+                    </div>
+                </div>
+                <div id="aboutus4" style="display: none;" class="aboutus_right_main">
+                    <div class="paper_main">
+                        <div class="paper_main_title">
+                            <p>加入联盟</p>
+                        </div>
+                        <img class="joinus_img" src="/img/member/joinus.png" alt="">
+                        <div class="joinus_main">
+                            <div class="joinus_main_top">
+                                <p>在线申请</p>
+                            </div>
+                            <div class="joinus_main_bar">
+                                <div class="line1">
+                                    <p><span>*</span>单位名称：</p>
+                                    <div class="line1_block">
+                                        <input id="company_name" type="text" placeholder="请输入单位名称">
+                                    </div>
+                                </div>
+                                <div class="line2 flex_center">
+                                    <div class="line2_left">
+                                        <p><span>*</span>单位性质：</p>
+                                        <div class="line2_block">
+                                            <input id="company_character" type="text" placeholder="请输入单位性质">
+                                        </div>
+                                    </div>
+                                    <div class="line2_right">
+                                        <p><span>*</span>成立时间：</p>
+                                        <div class="line2_block flex_center">
+                                            <input id="establish_time" onchange="changeTime(this)" type="date" placeholder="请选择成立时间">
+                                            <img src="/img/member/calendar1.png" alt="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="line1">
+                                    <p><span>*</span>主要业务：</p>
+                                    <div class="line1_block">
+                                        <input id="company_service" type="text" placeholder="请输入主要业务内容">
+                                    </div>
+                                </div>
+                                <div class="line2 flex_center">
+                                    <div class="line2_left">
+                                        <p><span>*</span>联系人：</p>
+                                        <div class="line2_block">
+                                            <input id="liaison" type="text" placeholder="请输入真实姓名">
+                                        </div>
+                                    </div>
+                                    <div class="line2_right">
+                                        <p><span>*</span>职务：</p>
+                                        <div class="line2_block">
+                                            <input id="duties" type="text" placeholder="请输入职务">
+                                            <!-- <img src="" alt=""> -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="line2 flex_center">
+                                    <div class="line2_left">
+                                        <p><span>*</span>联系手机号：</p>
+                                        <div class="line2_block">
+                                            <input id="phone" type="text" placeholder="请输入手机号">
+                                        </div>
+                                    </div>
+                                    <div class="line2_right">
+                                        <p><span>*</span>联系邮箱：</p>
+                                        <div class="line2_block">
+                                            <input id="email" type="text" placeholder="请输入联系邮箱">
+                                            <!-- <img src="" alt=""> -->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="line3">
+                                    <p><span>*</span>单位国际合作业务开展主要情况：</p>
+                                    <div class="place_type">
+                                        <!-- <input type="textarea" placeholder="请输入业务情况"> -->
+                                        <textarea name="textarea" placeholder="请输入业务情况" class="textarea" id="textareas" cols="30"
+                                            rows="10"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="joinus_end">
+                                <div style="margin-top: 30px" class="flex_center">
+                                    <div class="joinus_end_btn">
+                                        <p>上传附件</p>
+                                        <input onchange="upLoad(this)" type="file">
+                                    </div>
+                                    <div class="file_right">
+                                        <p id="textfield"></p>
+                                    </div>
+                                </div>
+                                <p class="upload">请上传Word/Excel/PPT格式文档，大小不超过1MB</p>
+                                <div class="verification flex_center">
+                                    <div class="verification_left">
+                                        <input type="text" id="code" placeholder="请输入验证码">
+                                    </div>
+                                    <%- baseCode %> 
+                                    <!-- <img class="verification_right" src="/img/member/ercode.jpg" alt=""> -->
+                                </div>
+                                <div onclick="handleSend()" class="joinus_end_upload">
+                                    <p>提交</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="joinus_bottom">
+                            <div class="joinus_main_top">
+                                <p>离线申请</p>
+                            </div>
+                            <div class="download flex_center">
+                                <img class="papericon" src="/img/aboutus/doc.png" alt="">
+                                <a id="pdfdata" target="_blank" class="download_title"
+                                    href="http://jhyl-static-file.oss-cn-hangzhou.aliyuncs.com/mtta_web_test/doc/member.docx">“一带一路：医学人才培养联盟成员单位申请表</a>
+                                <img onclick="downPdf()" class="downicon" src="/img/aboutus/down1.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <% include ./component/footer.html %>
+    <% include ./component/footer_copyright.html %>
+    </div>
+</body>
+<% include ./component/component_js.html %>
+<% include ./component/left_menu_position_js.html %>
+<% include ./component/left_menu_position_js.html %>
+<script>
+    let images = document.querySelectorAll(".branwdo");
+    // new LazyLoad(images);
+    function downPdf() {
+        document.getElementById('pdfdata').click()
+    }
+
+    function changeAboutTab(id) {
+        if (GetQueryString('type')) {
+            window.location.href = window.location.href.split("?")[0] + "?type=" + id
+        } else {
+            window.location.href = window.location.href + "?type=" + id
+        }
+    }
+
+    function showDetial(id, url) {
+        if (id == 13 || id == 6 || id == 43 || id == 103 || id == 100 || id == 111 || id == 240 || id == 241 || id ==
+            242) {
+            showJumpDetial(id)
+        } else {
+            if (url) {
+                window.open(url)
+            } else {
+                return false
+            }
+        }
+    }
+
+    function showJumpDetial(id) {
+        axios.post('/getMemberDetail', {
+            id: parseInt(id)
+        }).then(function (res) {
+            // console.log(res);
+            document.getElementById('conpanylogo').src = res.data.getMemberDetail.data.logo
+            document.getElementById('conpanyname').innerHTML = res.data.getMemberDetail.data.company_name
+            document.getElementById('conpanydesc').innerHTML = res.data.getMemberDetail.data.describe
+            document.getElementById('conpanylogo2').src = res.data.getMemberDetail.data.logo
+            document.getElementById('conpanyname2').innerHTML = res.data.getMemberDetail.data.company_name
+            document.getElementById('conpanydesc2').innerHTML = res.data.getMemberDetail.data.describe
+        })
+        if (id == 240 || id == 241 || id == 242) {
+            document.getElementById("paper2").style.display = "none"
+            document.getElementById('paperdetial2').style.display = "block"
+        } else {
+            document.getElementById("paper1").style.display = "none"
+            document.getElementById('paperdetial1').style.display = "block"
+        }
+    }
+
+    function showPaper(id) {
+        document.getElementById("paper" + id).style.display = "block"
+        document.getElementById('paperdetial' + id).style.display = "none"
+    }
+
+    function GetQueryString(name) {
+        var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg); //search,查询？后面的参数，并匹配正则
+        if (r != null) return unescape(r[2]);
+        return null;
+    }
+
+    function changePage(id) {
+        document.getElementById("aboutus" + id).style.display = "block"
+        document.getElementById("tablaft" + id).className = "aboutus_left_single selected flex_center"
+    }
+
+
+    function showChild() {
+        // console.log(document.getElementById('tab2').style.height);
+        if (document.getElementById('tab2').style.height == '0px') {
+            document.getElementById('tab2').style.height = "130px"
+            document.getElementById("datadown").style.display = "none"
+            document.getElementById("dataup").style.display = "block"
+        } else {
+            document.getElementById('tab2').style.height = "0px"
+            document.getElementById("datadown").style.display = "block"
+            document.getElementById("dataup").style.display = "none"
+        }
+    }
+    changePage("<%= type %>")
+    // window.onload = function () {
+    //     set_height("aboutus_left")
+    //     var change_position_state = false
+    //     document.onscroll = function () {
+    //         if (document.documentElement.scrollTop > srocllNum && !change_position_state) {
+    //             set_position("aboutus_left", "absolute", -1, 50)
+    //             change_position_state = !change_position_state
+    //         }
+    //         if (document.documentElement.scrollTop < srocllNum && change_position_state) {
+    //             set_position("aboutus_left", "fixed", 170, -1)
+    //             change_position_state = !change_position_state
+    //         }
+    //     }
+    // }
+</script>
+<script>
+    var nav = document.getElementById('nav');
+    var showtab = document.getElementById('showtab')
+    var lefttab = document.getElementById('aboutus_left')
+    var defaultTop = document.documentElement.scrollTop || document.body.scrollTop;
+    if (defaultTop == 0) {
+        nav.className = "main_tab";
+        showtab.style.display = "block";
+        lefttab.style.top = "220px";
+    } else {
+        nav.className = "main_tab tabfixed";
+        showtab.style.display = "none";
+        lefttab.style.top = "145px";
+
+    }
+    let srocllNum = 6500
+    switch ('<%= type %>') {
+        case '2':
+            srocllNum = 250
+            break;
+        case '4':
+            srocllNum = 1323
+            break;
+        default:
+            srocllNum = 6556
+            break;
+    }
+    window.onscroll = function () {
+        var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        if (scrollTop > 0) {
+            nav.className = "main_tab tabfixed";
+            showtab.style.display = "none";
+            lefttab.style.top = "145px";
+            if (scrollTop > srocllNum) {
+                lefttab.style.top = "-100px";
+            } else {
+                lefttab.style.top = "145px";
+            }
+        } else {
+            nav.className = "main_tab";
+            showtab.style.display = "block";
+            lefttab.style.top = "220px";
+        }
+    }
+</script>
+<script>
+    var fileSize = 0
+    var fileType = ""
+    var fileName = ""
+    var ossFileName = ""
+    var ossHost = "http://jhyl-static-file.oss-cn-hangzhou.aliyuncs.com/"
+    var percentage = 0
+    var fireUrl = ""
+    function upLoad(event) {
+        fileSize = event.files[0].size / 1024
+        fileType = event.files[0].type
+        if (fileSize > 1024) {
+            alert("文件过大")
+            return;
+        }
+        fileName = event.value.substring(
+            event.value.lastIndexOf("\\") + 1,
+            event.value.length
+        );
+        console.log(fileName);
+        if (event.files.length) {
+            document.getElementById('textfield').innerHTML = event.files[0].name
+        } else {
+            document.getElementById('textfield').innerHTML = "未选择文件"
+        }
+        handleGetassignKey(event.files[0])
+    }
+    function handleGetassignKey(fileItem){
+        var date = new Date();
+        date = date.toGMTString();
+        axios.post('/getSign',{
+            content_type: fileItem.type,
+            date: date,
+            bucket: "jhyl-static-file",
+            dir: "mtta_web_test/join_alliance_form",
+            filename: fileItem.name,
+            type: "POST"
+        }).then(function (res) {
+            console.log(res);
+            if (res.data.SignList.res_code == 1) {
+                ossFileName = res.data.SignList.msg.filename;
+                const formData = new FormData();
+                formData.append("key", res.data.SignList.msg.filename);
+                formData.append("OSSAccessKeyId", res.data.SignList.msg.accessKeyID);
+                formData.append("success_action_status", "200");
+                formData.append("signature", res.data.SignList.msg.sign);
+                formData.append("policy", res.data.SignList.msg.policyBase64);
+                formData.append("file", fileItem);
+                handleUploadFile(formData,encodeURI(ossHost));
+            }else{
+                alert("上传失败")
+                console.log(res);
+            }
+        })
+    }
+    function handleUploadFile(formData,url){
+        axios({
+            method: "POST",
+            url: url,
+            data: formData,
+            onUploadProgress: function(progressEvent) {
+                var progress = Math.round(
+                    progressEvent.lengthComputable
+                    ? (progressEvent.loaded * 100) / progressEvent.total
+                    : 0
+                );
+                percentage = progress;
+            }
+        }).then(function (res) {
+            if (res.statusText == "OK") {
+                // console.log(url + ossFileName);
+                fireUrl = url + ossFileName
+            }else{
+                alert("上传失败");
+                console.log(res);
+            }
+        })
+    }
+    function changeTime(event){
+        console.log(event.value);
+    }
+    function handleSend(){
+        axios.post('/joinAlliance',{
+            company_character:document.getElementById('company_character').value,
+            establish_time:document.getElementById('establish_time').value,
+            company_service:document.getElementById('company_service').value,
+            liaison:document.getElementById('liaison').value,
+            duties:document.getElementById('duties').value,
+            phone:document.getElementById('phone').value,
+            email:document.getElementById('email').value,
+            service_situation:document.getElementById('textareas').value,
+            file_url:fireUrl,
+            code:document.getElementById('code').value,
+            company_name:document.getElementById('company_name').value
+        }).then(function (res){
+            console.log(res);
+            if (res.data.joinAllianceList.res_code == 1) {
+                alert('提交成功')
+            }else{
+                alert(res.data.joinAllianceList.msg)
+            }  
+        })
+    }
+    function testcode(){
+        axios.post('/testcode',{
+            code:document.getElementById('code').value,
+        }).then(function (res){
+            console.log(res);
+        })
+    }
+</script>
+
+</html>
